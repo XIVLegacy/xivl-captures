@@ -480,6 +480,28 @@ studies:
   - studies/c2s-00ca-position-report/derived/accounting.json
   source_refs:
   - source: pcap-1.23b
+- id: c2s-012d-equip-command-tails
+  title: Client Equip and Soul Change 0x012D Tails
+  status: distilled
+  evidence_class: packet-capture
+  content_kind: inventory-mechanic
+  tags:
+  - equipment
+  - packet-decoding
+  - map-serverbound
+  search_hints:
+  - '0x012d'
+  - EventStartPacket
+  - commandRequest
+  - '12009'
+  - '12017'
+  - change_helm
+  - change_bodyarmor
+  primary_paths:
+  - studies/c2s-012d-equip-command-tails/derived/evidence-map.md
+  source_refs:
+  - source: pcap-1.23b
+    citation: sources/pcap-1.23b/manifest.yaml
 - id: c2s-012d-event-start
   title: Client EventStart 0x012D Joins
   status: distilled

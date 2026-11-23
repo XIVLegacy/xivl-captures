@@ -1,0 +1,33 @@
+id: c2s-012d-equip-command-tails
+title: Client Equip and Soul Change 0x012D Tails
+evidence_class: packet-capture
+status: distilled
+content_kind: inventory-mechanic
+tags:
+- equipment
+- packet-decoding
+- map-serverbound
+search_hints:
+- "0x012d"
+- EventStartPacket
+- commandRequest
+- "12009"
+- "12017"
+- change_helm
+- change_bodyarmor
+notes: >-
+  The typed tails of the eight published client-to-server 0x012d samples
+  whose owner is the equip command 12009 or the soul change command 12017,
+  cell by cell. Session actor ids and record ids are named by role only.
+source_refs:
+- source: pcap-1.23b
+  citation: sources/pcap-1.23b/manifest.yaml
+primary_paths:
+- derived/evidence-map.md
+canonical_evidence:
+- derived/evidence-map.md
+distilled:
+  distilled: true
+  checksum_file: derived/checksums.sha256
+  distilled_artifacts:
+  - derived/evidence-map.md
