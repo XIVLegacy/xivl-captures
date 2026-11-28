@@ -94,6 +94,20 @@ session records and do not imply an inner game opcode.
 Outer types, sub-event types, and inner opcodes are numeric wire observations.
 They are not names, service assignments, or proof of a complete field map.
 
+## Payload sample scrubbing
+
+`derived/payload_samples.json` is not raw wire data. Its sampler zero-fills a
+whole run of printable ASCII bytes when the run holds four or more consecutive
+letters or a capitalized word pair. The rule works on bytes, not fields, so a
+printable binary byte that touches such text is zeroed with it. A zero in a
+sample, or in a layout inferred from the samples, does not prove a zero on the
+wire. Confirm it against capture bytes.
+
+c2s `0x0133` shows the hazard. The scrub removes its text and, in most
+requests, the high byte of its group id. The
+[group request id study](../studies/c2s-0133-group-request-id/README.md) gives
+the affected offsets.
+
 ## Order and validation limits
 
 `extract_wire_order.py` walks frames in reconstructed stream order and

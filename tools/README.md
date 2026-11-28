@@ -109,6 +109,11 @@ The supported commands for direct maintainer use are:
   the sanitized c2s `0x00CA` moveState, rotation, and horizontal speed study
   from the two Gridania movement captures; add `--check` for replay and
   `--public-shape` to validate retained products without the captures.
+- `python tools/extractors/extract_c2s_0133_group_request_id.py` - regenerate
+  the aggregate relation between c2s `0x0133` group ids and earlier s2c
+  `0x017C` header ids, with the bytes the payload sampler scrubs; add `--check`
+  for replay and `--public-shape` to validate retained products without the
+  captures.
 - `python tools/extractors/extract_c2s_012d_event_start.py` - regenerate the
   sanitized c2s `0x012D` EventStart selector, server codes, event name, and
   talk target-message joins from the retail captures; add `--check` for replay
@@ -196,6 +201,8 @@ reducers invoked by `build_pcap_products.py`, not separate human entry points.
 Most take `--out` and write one `derived/*.json` product. Several also take
 explicit capture paths and default to a priority set when none are given.
 
+- `extract_c2s_0133_group_request_id.py` - aggregates the c2s `0x0133` group id
+  relation and its payload-sampler scrub offsets from capture bytes.
 - `extract_content_samples.py` - decodes inventory-list and event-start
   packet bodies into ground-truth game-state samples.
 - `extract_gam_keys.py` - extracts SetActorProperty GAM property key hashes
