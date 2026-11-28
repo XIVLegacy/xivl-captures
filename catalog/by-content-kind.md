@@ -175,10 +175,11 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `primal-battle-ifrit-bowl-of-embers`
 
-## session-mechanic (10)
+## session-mechanic (11)
 
-### Studies (9)
+### Studies (10)
 
+- `c2s-0133-group-request-id`
 - `classic-music-reference`
 - `command-registration`
 - `friendlist-search-wire-exchange`

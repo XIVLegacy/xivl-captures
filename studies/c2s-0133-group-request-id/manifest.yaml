@@ -1,0 +1,31 @@
+id: c2s-0133-group-request-id
+title: Client Group Request 0x0133 Id
+evidence_class: packet-capture
+status: distilled
+content_kind: session-mechanic
+tags:
+- group-work
+- party
+- packet-decoding
+- map-serverbound
+search_hints:
+- "0x0133 group request id"
+- "0x017C group header id"
+- _init
+- payload_samples scrub
+notes: >-
+  Full-corpus relation between the client request id and earlier group header
+  ids, read before the payload sampler's text scrub. Records which request
+  bytes that scrub zeroes. Request timing and server requirements are not
+  established.
+source_refs:
+- source: pcap-1.23b
+primary_paths:
+- derived/accounting.json
+canonical_evidence:
+- derived/accounting.json
+distilled:
+  distilled: true
+  checksum_file: derived/checksums.sha256
+  distilled_artifacts:
+  - derived/accounting.json

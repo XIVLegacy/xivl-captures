@@ -526,6 +526,25 @@ studies:
   - studies/c2s-012d-event-start/derived/job-change-context.json
   source_refs:
   - source: pcap-1.23b
+- id: c2s-0133-group-request-id
+  title: Client Group Request 0x0133 Id
+  status: distilled
+  evidence_class: packet-capture
+  content_kind: session-mechanic
+  tags:
+  - group-work
+  - party
+  - packet-decoding
+  - map-serverbound
+  search_hints:
+  - 0x0133 group request id
+  - 0x017C group header id
+  - _init
+  - payload_samples scrub
+  primary_paths:
+  - studies/c2s-0133-group-request-id/derived/accounting.json
+  source_refs:
+  - source: pcap-1.23b
 - id: c2s-battle-engage-order
   title: Client Battle Engage and Disengage Order
   status: distilled
