@@ -1,0 +1,35 @@
+id: seam-self-position-block
+title: Self Position Block at Map Changes
+evidence_class: packet-capture
+status: distilled
+content_kind: zone-mechanic
+tags:
+- zone-change
+- movement
+- packet-decoding
+- map-clientbound
+search_hints:
+- seamless crossing
+- "self 0x00CE"
+- "client 0x0007"
+- SetMap
+- "0x00E2"
+- arrival report
+notes: >-
+  Every self s2c 0x00CE in the corpus with its SetMap, self 0x00E2, self
+  actor bracket, and the c2s 0x0007 and 0x00CA records that follow. Five
+  blocks that follow a SetMap with no self 0x00E2 carry payload +4 zero,
+  type 1, flag 0, and no c2s 0x0007 follows them. Products hold packet
+  locators, region and zone numbers, field values, and counts. Client memory
+  and the reason for the missing record are not captured.
+source_refs:
+- source: pcap-1.23b
+primary_paths:
+- derived/accounting.json
+canonical_evidence:
+- derived/accounting.json
+distilled:
+  distilled: true
+  checksum_file: derived/checksums.sha256
+  distilled_artifacts:
+  - derived/accounting.json

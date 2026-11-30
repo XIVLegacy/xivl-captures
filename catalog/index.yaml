@@ -2615,6 +2615,27 @@ studies:
   - studies/se-forum-white-mage-41900/derived/enhancing-magic.csv
   source_refs:
   - source: se-forum-white-mage-41900
+- id: seam-self-position-block
+  title: Self Position Block at Map Changes
+  status: distilled
+  evidence_class: packet-capture
+  content_kind: zone-mechanic
+  tags:
+  - zone-change
+  - movement
+  - packet-decoding
+  - map-clientbound
+  search_hints:
+  - seamless crossing
+  - self 0x00CE
+  - client 0x0007
+  - SetMap
+  - '0x00E2'
+  - arrival report
+  primary_paths:
+  - studies/seam-self-position-block/derived/accounting.json
+  source_refs:
+  - source: pcap-1.23b
 - id: seasonal-impish-impositions-video-breakdown
   title: Impish Impositions - Sampled 2011 Video Observations
   status: distilled

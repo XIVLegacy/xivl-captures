@@ -114,6 +114,10 @@ The supported commands for direct maintainer use are:
   `0x017C` header ids, with the bytes the payload sampler scrubs; add `--check`
   for replay and `--public-shape` to validate retained products without the
   captures.
+- `python tools/extractors/extract_seam_self_blocks.py` - regenerate the self
+  s2c `0x00CE` census with the client `0x0007` and `0x00CA` records that follow
+  each block. Add `--check` for replay and `--public-shape` to validate
+  retained products without the captures.
 - `python tools/extractors/extract_c2s_012d_event_start.py` - regenerate the
   sanitized c2s `0x012D` EventStart selector, server codes, event name, and
   talk target-message joins from the retail captures; add `--check` for replay
@@ -203,6 +207,8 @@ explicit capture paths and default to a priority set when none are given.
 
 - `extract_c2s_0133_group_request_id.py` - aggregates the c2s `0x0133` group id
   relation and its payload-sampler scrub offsets from capture bytes.
+- `extract_seam_self_blocks.py` - builds the self `0x00CE` block census and its
+  following client records from capture bytes.
 - `extract_content_samples.py` - decodes inventory-list and event-start
   packet bodies into ground-truth game-state samples.
 - `extract_gam_keys.py` - extracts SetActorProperty GAM property key hashes

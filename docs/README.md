@@ -94,6 +94,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Client Equip and Soul Change 0x012D Tails](../studies/c2s-012d-equip-command-tails/)
 - [Client Battle Engage and Disengage Order](../studies/c2s-battle-engage-order/)
 - [Client Group Request 0x0133 Id](../studies/c2s-0133-group-request-id/)
+- [Self Position Block at Map Changes](../studies/seam-self-position-block/)
 - [Status Wire Projection Census](../studies/status-wire-projection-census/)
 - [World Party-Chat 0x00C9 Contract](../studies/world-party-chat-00c9-contract/)
 - [Retail NPC and Self-Repair Contract](../studies/retail-repair-contract/)
