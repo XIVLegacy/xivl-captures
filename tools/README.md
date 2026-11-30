@@ -116,7 +116,7 @@ The supported commands for direct maintainer use are:
   captures.
 - `python tools/extractors/extract_seam_self_blocks.py` - regenerate the self
   s2c `0x00CE` census with the client `0x0007` and `0x00CA` records that follow
-  each block; add `--check` for replay and `--public-shape` to validate
+  each block. Add `--check` for replay and `--public-shape` to validate
   retained products without the captures.
 - `python tools/extractors/extract_c2s_012d_event_start.py` - regenerate the
   sanitized c2s `0x012D` EventStart selector, server codes, event name, and
