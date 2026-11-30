@@ -16,12 +16,14 @@ in that direction, and the zero-based subevent.
 ## Classes
 
 A class depends only on the records before the block. It does not depend on
-the `0x00CE` fields or on any client record. "Earlier" means since the previous
-self `0x00CE` on the connection, or since the connection start.
+the `0x00CE` fields or on any client record. The `initial_entry` condition
+looks back to the connection start, and it is tested first. In the other three
+classes, "earlier" means since the previous self `0x00CE` on the connection, or
+since the connection start when there is none.
 
 | Class | Preceding records |
 | --- | --- |
-| `initial_entry` | An earlier s2c `0x0002` from the self actor |
+| `initial_entry` | An s2c `0x0002` from the self actor anywhere before the block on the connection |
 | `set_map_after_00e2` | An earlier SetMap `0x0005` and an earlier self `0x00E2` |
 | `set_map_without_00e2` | An earlier SetMap and no earlier self `0x00E2` |
 | `move_after_00e2` | An earlier self `0x00E2` and no earlier SetMap |
