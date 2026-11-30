@@ -98,10 +98,11 @@ block has the same three field values, and its window holds the stage reports
 and the end record.
 
 The inference depends on one link that is not proved. At the repeated self
-`0x00CA` of a seam, the self element's holder must still contain the
-LuaActorImpl installed at the first spawn. A capture does not show client
-memory. The arrival tick also has waits, so a missing end record alone does not
-exclude an arrival that started and did not finish.
+`0x00CA` of a seam, slot 2 of the implementation that the self element's holder
+contains must return true. A retained LuaActorImpl is one sufficient way. See
+`xivl-client-structs:docs/client-architecture.md`, "The per-actor rebuild
+transaction". A capture does not show client memory. The arrival tick also has
+waits, so a missing end record alone does not exclude an arrival that started and did not finish.
 
 The layout side has its own unproved link. At a seam the layout element must
 hold the incoming region with byte `+0xBC` clear. See
