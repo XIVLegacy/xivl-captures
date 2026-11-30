@@ -236,9 +236,9 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `local-guildleve-dialogue`
 
-## zone-mechanic (10)
+## zone-mechanic (11)
 
-### Studies (7)
+### Studies (8)
 
 - `elemen-english-reference`
 - `elemen-playguide`
@@ -247,6 +247,7 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 - `mooglebox-regional-mob-maps`
 - `navmut-world-population-observations`
 - `se-forum-monster-spawn-rate-35341`
+- `seam-self-position-block`
 
 ### Scenarios (3)
 
