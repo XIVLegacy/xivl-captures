@@ -15,6 +15,9 @@ search_hints:
 - "365"
 - "366"
 - "368"
+- confirmLeve
+- askContinueLocalleve
+- selectRcp
 notes: >-
   The complete manifest-admitted clear-game corpus contains three main-lane
   server-to-client delegateEvent/processPgEvent calls. Two bounded talkDefault
@@ -24,7 +27,9 @@ notes: >-
   consumer. Selected intervening craft arguments and player property writes
   distinguish the recorded intervals without binding journal slot 8 to quest
   120202 or establishing a source-column selector. Runtime scheduler execution
-  remains unestablished.
+  remains unestablished. Selected confirmLeve, askContinueLocalleve and craft
+  start widget calls are retained with the client EventUpdate that follows each
+  in capture order.
 source_refs:
 - source: pcap-1.23b
   citation: sources/pcap-1.23b/manifest.yaml
@@ -33,8 +38,10 @@ primary_paths:
 - derived/accounting.json
 - derived/exchanges.json
 - derived/progression.json
+- derived/replies.json
 canonical_evidence:
 - derived/calls.json
 - derived/accounting.json
 - derived/exchanges.json
 - derived/progression.json
+- derived/replies.json

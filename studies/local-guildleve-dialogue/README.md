@@ -17,6 +17,9 @@ server code or selection rule.
 - [Progression](derived/progression.json) retains selected craft calls,
   quest-keyed typed parameters and player property writes between the
   conversations, plus the property reset after the second text call.
+- [Replies](derived/replies.json) join selected craft calls to the client
+  EventUpdate that follows each in capture order, as decoded values without
+  payload bytes.
 - [Source manifest](../../sources/pcap-1.23b/manifest.yaml) owns the retained
   capture's provenance and restricted distribution.
 
@@ -47,8 +50,9 @@ bytes are recorded separately and excluded from parameter decoding.
 
 The bounded decoder reads tag `0x06` as an actor followed by a big-endian
 32-bit value, tag `0x02` as a NUL-terminated string, tag `0x00` as a big-endian
-32-bit integer, tag `0x05` as nil, and tag `0x0F` as END. These forms are the
-only ones needed for the retained calls. The first integer has tag offset 26
+32-bit integer, tag `0x03` as true, tag `0x04` as false, tag `0x05` as nil, and
+tag `0x0F` as END. These forms are the only ones needed for the retained calls
+and updates. The first integer has tag offset 26
 and value offset 27 within the parameter block. END is at offset 38; all
 remaining parameter bytes are zero.
 
@@ -242,6 +246,39 @@ locators to select complete wrapped subevents. The `0x0130` parameters occupy
 application bytes `[0x49, 0x89)`. The `0x012E` parameters occupy
 `[0x11, 0x51)`. Read tags in sequence through the listed END offsets, and
 check the remaining parameter bytes are zero.
+
+### Client updates after selected craft calls
+
+[Replies](derived/replies.json) holds each row's locators, application
+SHA-256, typed values and tag offsets. The calls are main-lane s2c `0x0130`
+`delegateCommand` on owner `0xA0F055F1`. The call column lists the parameters
+after the actor, method, actor prefix. Each update is the first main-lane c2s
+`0x012E` whose completion packet follows the call's, with no other
+`delegateCommand` call completing between them.
+
+| Call packet | Method | Call parameters | Update packet | Client parameters |
+|---:|---|---|---:|---|
+| 128 | `start` | `0, false, 0, 0, 0, 0, 0, 0, 0, 0` | 165 | `3, 0, 0, 0, 0, 0, 0, 0, 0, 0` |
+| 186 | `confirmLeve` | `120202, 2, 8030420, 0, 5, 1, 0` | 199 | `true` |
+| 201 | `start` | `0, true, 10005001, 10005001, 10007507, 10005301, 0, 0, 0, 0` | 230 | `1, 0, 10005001, 10005001, 10007507, 10005301, 0, 0, 0, 0` |
+| 232 | `selectRcp` | `8030420` | 237 | `1` |
+| 242 | `confirmRcp` | `8030420, 1, 1000007, 1, 1000005, 1, 0, 0` | 274 | `true` |
+| 658 | `askContinueLocalleve` | `120202, 8030420, 1, 3, 4` | 682 | `1` |
+| 1240 | `askContinueLocalleve` | `120202, 8030420, 2, 3, 3` | 1271 | `1` |
+| 1581 | `askContinueLocalleve` | `120202, 8030420, 3, 3, 2` | 1595 | `2` |
+| 1597 | `start` | `0, false, 0, 0, 0, 0, 0, 0, 0, 0` | 1658 | `0, 0, 0, 0, 0, 0, 0, 0, 0, 0` |
+
+The last eight client parameters at packet 230 equal the eight integers the
+`start` call supplied at packet 201. All are integers, not actor references.
+The main s2c stream has `start` calls only at packets 128, 201 and 1597, so
+neither update with value `1` after `askContinueLocalleve` is followed by a new
+supplied list before the next craft.
+
+Each update is 88 application bytes with trigger `0x029B2941`, server codes
+`0x25800000`, a zero word at offset 8, and a CRC32 at offset 12 that matches
+its 64-byte parameter block at offset 17. `0x012E` carries no method name or
+owner identified here. The join is capture-order context and does not prove a
+callback pairing, a menu choice meaning or item settlement.
 
 ### First recorded synthesis actions
 
