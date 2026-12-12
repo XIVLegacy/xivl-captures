@@ -8,6 +8,7 @@ import hashlib
 import json
 import os
 import sys
+import zlib
 from collections import Counter
 from pathlib import Path
 
@@ -62,6 +63,25 @@ EXPECTED_TOTALS = {
 }
 
 
+# Call packet, update packet, method, client values.
+EXPECTED_REPLIES = [
+    (128, 165, "start", [3, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    (186, 199, "confirmLeve", [True]),
+    (
+        201,
+        230,
+        "start",
+        [1, 0, 10005001, 10005001, 10007507, 10005301, 0, 0, 0, 0],
+    ),
+    (232, 237, "selectRcp", [1]),
+    (242, 274, "confirmRcp", [True]),
+    (658, 682, "askContinueLocalleve", [1]),
+    (1240, 1271, "askContinueLocalleve", [1]),
+    (1581, 1595, "askContinueLocalleve", [2]),
+    (1597, 1658, "start", [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+]
+
+
 def decode_parameters(blob: bytes) -> tuple[list[dict], int]:
     """Decode only the tag forms present in this bounded parameter block."""
     if len(blob) != PARAMETER_SIZE:
@@ -98,6 +118,8 @@ def decode_parameters(blob: bytes) -> tuple[list[dict], int]:
                 value=blob[offset:end].decode("ascii"),
             )
             offset = end + 1
+        elif tag in (3, 4):
+            item.update(type="boolean", value=tag == 3)
         elif tag == 5:
             item.update(type="nil", value=None)
         else:
@@ -671,6 +693,116 @@ def build_progression(events: list[dict]) -> dict:
     }
 
 
+def build_replies(events: list[dict]) -> dict:
+    """Retain selected craft calls with the client update that follows each."""
+    main = [event for event in events if event["lane_index"] == 0]
+    calls = {}
+    for event in main:
+        app = application_bytes(event)
+        if event["direction"] == "s2c" and event["opcode_value"] == 0x0130:
+            if app[0x29:PARAMETER_OFFSET].split(b"\0", 1)[0] == b"delegateCommand":
+                calls[event["capture_packet_index"]] = event
+    updates = sorted(
+        (
+            event
+            for event in main
+            if event["direction"] == "c2s" and event["opcode_value"] == 0x012E
+        ),
+        key=lambda event: event["capture_packet_index"],
+    )
+
+    def retained(event: dict, offset: int) -> tuple[dict, bytes, list]:
+        app = application_bytes(event)
+        parameters = app[offset : offset + PARAMETER_SIZE]
+        values, end = decode_parameters(parameters)
+        row = {
+            "location": event_location(event),
+            "application_size": len(app),
+            "application_sha256": hashlib.sha256(app).hexdigest(),
+            "parameter_application_offset": offset,
+            "decoded_parameters": values,
+            "end_tag_offset": end,
+        }
+        return row, app, [value["value"] for value in values]
+
+    exchanges = []
+    for call_packet, update_packet, method, client_values in EXPECTED_REPLIES:
+        following = next(
+            event for event in updates if event["capture_packet_index"] > call_packet
+        )
+        if (
+            following["capture_packet_index"] != update_packet
+            or call_packet not in calls
+            or any(call_packet < packet < update_packet for packet in calls)
+        ):
+            raise ValueError("craft update association changed")
+        call, app, supplied = retained(calls[call_packet], PARAMETER_OFFSET)
+        if int.from_bytes(app[4:8], "little") != 0xA0F055F1 or supplied[:3] != [
+            0xA0F4E203,
+            method,
+            0xA0F055F1,
+        ]:
+            raise ValueError("craft call prefix changed")
+        call.update(method=method, owner_actor_id_hex="0xA0F055F1")
+        update, app, observed = retained(following, 17)
+        crc = zlib.crc32(app[17 : 17 + PARAMETER_SIZE])
+        # Compare types too: True == 1 would hide a boolean/integer swap.
+        if [(type(value), value) for value in observed] != [
+            (type(value), value) for value in client_values
+        ]:
+            raise ValueError("craft update values changed")
+        if (
+            len(app) != 88
+            or int.from_bytes(app[0:4], "little") != 0x029B2941
+            or int.from_bytes(app[4:8], "little") != 0x25800000
+            or any(app[8:12])
+            or int.from_bytes(app[12:16], "little") != crc
+            or app[16] != 0
+        ):
+            raise ValueError("craft update header changed")
+        update.update(
+            trigger_actor_id_hex="0x029B2941",
+            server_codes_hex="0x25800000",
+            application_byte_16=app[16],
+            parameter_crc32_hex=f"0x{crc:08X}",
+        )
+        exchanges.append({"server_call": call, "client_update": update})
+    selection = [
+        row
+        for row in exchanges
+        if row["server_call"]["location"]["capture_packet_index"] == 201
+    ][0]
+    supplied, chosen = (
+        [value["value"] for value in selection[side]["decoded_parameters"]]
+        for side in ("server_call", "client_update")
+    )
+    # The call has a three-value delegate prefix before its integer and boolean.
+    if supplied[5:] != chosen[2:]:
+        raise ValueError("supplied and returned integer positions differ")
+    start_packets = [
+        packet
+        for packet, event in sorted(calls.items())
+        if application_bytes(event)[PARAMETER_OFFSET + 5 :].startswith(b"\x02start\0")
+    ]
+    if start_packets != [128, 201, 1597]:
+        raise ValueError("start call census changed")
+    return {
+        "schema_version": 1,
+        "study": STUDY,
+        "input": {
+            "source": "pcap-1.23b",
+            "capture": CAPTURE,
+            "size_bytes": CAPTURE_SIZE,
+            "sha256": CAPTURE_SHA256,
+            "manifest": "sources/pcap-1.23b/manifest.yaml",
+        },
+        "exchanges": exchanges,
+        "main_s2c_start_call_packets": start_packets,
+        "association": "Each client_update is the first main-lane c2s 0x012E whose frame-completion packet follows that of the server_call, with no other delegateCommand call completing between them. 0x012E carries no method name or owner identified here, so the join is capture-order context, not a proved callback pairing.",
+        "boundary": "Values are typed wire observations. Their meaning as menu results, slot selections or item references is not established by this capture.",
+    }
+
+
 def build_outputs(path: Path, repo: Path = REPO_ROOT) -> dict[str, bytes]:
     data = path.read_bytes()
     if len(data) != CAPTURE_SIZE or hashlib.sha256(data).hexdigest() != CAPTURE_SHA256:
@@ -788,6 +920,7 @@ def build_outputs(path: Path, repo: Path = REPO_ROOT) -> dict[str, bytes]:
             "accounting.json": accounting,
             "exchanges.json": build_exchanges(events),
             "progression.json": build_progression(events),
+            "replies.json": build_replies(events),
         }.items()
     }
 

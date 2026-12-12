@@ -1,6 +1,7 @@
 import unittest
 
 from tools.extractors.extract_local_guildleve_dialogue import (
+    decode_parameters,
     delegate_prefix_string,
 )
 
@@ -21,6 +22,14 @@ class DelegatePrefixCensusTest(unittest.TestCase):
             delegate_prefix_string("delegateEvent", command.ljust(64, b"\0"))
         with self.assertRaisesRegex(ValueError, "string"):
             delegate_prefix_string("delegateCommand", event.ljust(64, b"\0"))
+
+    def test_boolean_tags_are_one_byte(self):
+        values, end = decode_parameters(bytes.fromhex("03 04 0f").ljust(64, b"\0"))
+        self.assertEqual(
+            [(value["type"], value["value"]) for value in values],
+            [("boolean", True), ("boolean", False)],
+        )
+        self.assertEqual(end, 2)
 
     def test_later_tag_does_not_remove_a_valid_prefix(self):
         # Model the later tag 3 in return_to_inn.pcapng main s2c frame 6/subevent 1.

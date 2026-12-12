@@ -1,0 +1,1659 @@
+{
+  "schema_version": 1,
+  "study": "local-guildleve-dialogue",
+  "input": {
+    "source": "pcap-1.23b",
+    "capture": "local_leve_complete.pcapng",
+    "size_bytes": 358296,
+    "sha256": "4f0793f354140478725bf2c30642a3458a854460f47fb11a7af635c8881d95cd",
+    "manifest": "sources/pcap-1.23b/manifest.yaml"
+  },
+  "exchanges": [
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 122,
+          "frame_index": 43,
+          "frame_stream_offset": 4890,
+          "capture_packet_index": 128,
+          "capture_time_us": 1356922123537132,
+          "capture_timestamp_utc": "2012-12-31T02:48:43.537132Z",
+          "outer_timestamp_or_seq_hex": "f975dcee3b010000",
+          "outer_value": 1356922123769,
+          "outer_frame_size": 161,
+          "inflated_frame_body_size": 352,
+          "subevent_index": 3,
+          "subevent_offset": 176,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "5d86942a90c9fe60dc62d5bc121d530f41701093c27a7dc7023b6721954d56d7",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "start"
+          },
+          {
+            "tag_offset": 12,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 13,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 17,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 18,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 22,
+            "tag": 4,
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "tag_offset": 23,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 24,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 28,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 29,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 33,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 34,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 38,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 39,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 43,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 44,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 48,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 49,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 53,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 54,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 58,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 59,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 63,
+        "method": "start",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 123,
+          "frame_index": 51,
+          "frame_stream_offset": 9104,
+          "capture_packet_index": 165,
+          "capture_time_us": 1356922126412298,
+          "capture_timestamp_utc": "2012-12-31T02:48:46.412298Z",
+          "outer_timestamp_or_seq_hex": "4c80dcee3b010000",
+          "outer_value": 1356922126412,
+          "outer_frame_size": 136,
+          "inflated_frame_body_size": 120,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 10000,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "5ee3cca7c12711d9296672e1a9b8590e97b1f3583d3b31ac716d602bfdb63598",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 3,
+            "value_hex": "0x00000003"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 6,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 10,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 11,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 15,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 16,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 20,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 21,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 25,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 26,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 30,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 31,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 35,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 36,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 40,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 41,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 45,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 46,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 50,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0xA71C4210"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 181,
+          "frame_index": 58,
+          "frame_stream_offset": 7229,
+          "capture_packet_index": 186,
+          "capture_time_us": 1356922129027040,
+          "capture_timestamp_utc": "2012-12-31T02:48:49.027040Z",
+          "outer_timestamp_or_seq_hex": "648bdcee3b010000",
+          "outer_value": 1356922129252,
+          "outer_frame_size": 142,
+          "inflated_frame_body_size": 176,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "2c0ea466ec423b789856d43245004e94f71a4974def513fc013e4c7fddf9f718",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "confirmLeve"
+          },
+          {
+            "tag_offset": 18,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 19,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 23,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 24,
+            "value": 120202,
+            "value_hex": "0x0001D58A"
+          },
+          {
+            "tag_offset": 28,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 29,
+            "value": 2,
+            "value_hex": "0x00000002"
+          },
+          {
+            "tag_offset": 33,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 34,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          },
+          {
+            "tag_offset": 38,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 39,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 43,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 44,
+            "value": 5,
+            "value_hex": "0x00000005"
+          },
+          {
+            "tag_offset": 48,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 49,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 53,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 54,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 58,
+        "method": "confirmLeve",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 152,
+          "frame_index": 63,
+          "frame_stream_offset": 11232,
+          "capture_packet_index": 199,
+          "capture_time_us": 1356922130811874,
+          "capture_timestamp_utc": "2012-12-31T02:48:50.811874Z",
+          "outer_timestamp_or_seq_hex": "7b91dcee3b010000",
+          "outer_value": 1356922130811,
+          "outer_frame_size": 264,
+          "inflated_frame_body_size": 248,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "0a705d06dc35a993a81b25b4c97c6739af549068ccb7afb85fd154685f234f8f",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 3,
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "end_tag_offset": 1,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0xBFC25DBE"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 195,
+          "frame_index": 63,
+          "frame_stream_offset": 7853,
+          "capture_packet_index": 201,
+          "capture_time_us": 1356922131157130,
+          "capture_timestamp_utc": "2012-12-31T02:48:51.157130Z",
+          "outer_timestamp_or_seq_hex": "b293dcee3b010000",
+          "outer_value": 1356922131378,
+          "outer_frame_size": 132,
+          "inflated_frame_body_size": 176,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "fbb8a08c55a34e800f1d8b865da768abe3f06679c85f1db8182d6e5515e27cd2",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "start"
+          },
+          {
+            "tag_offset": 12,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 13,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 17,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 18,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 22,
+            "tag": 3,
+            "type": "boolean",
+            "value": true
+          },
+          {
+            "tag_offset": 23,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 24,
+            "value": 10005001,
+            "value_hex": "0x0098AA09"
+          },
+          {
+            "tag_offset": 28,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 29,
+            "value": 10005001,
+            "value_hex": "0x0098AA09"
+          },
+          {
+            "tag_offset": 33,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 34,
+            "value": 10007507,
+            "value_hex": "0x0098B3D3"
+          },
+          {
+            "tag_offset": 38,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 39,
+            "value": 10005301,
+            "value_hex": "0x0098AB35"
+          },
+          {
+            "tag_offset": 43,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 44,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 48,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 49,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 53,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 54,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 58,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 59,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 63,
+        "method": "start",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 177,
+          "frame_index": 73,
+          "frame_stream_offset": 13016,
+          "capture_packet_index": 230,
+          "capture_time_us": 1356922134560053,
+          "capture_timestamp_utc": "2012-12-31T02:48:54.560053Z",
+          "outer_timestamp_or_seq_hex": "1fa0dcee3b010000",
+          "outer_value": 1356922134559,
+          "outer_frame_size": 264,
+          "inflated_frame_body_size": 248,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "5f681cd9ee29dd6584595f8d64c79939a48c0f8d85c9ef8954ff98de9ac2c4b1",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 6,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 10,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 11,
+            "value": 10005001,
+            "value_hex": "0x0098AA09"
+          },
+          {
+            "tag_offset": 15,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 16,
+            "value": 10005001,
+            "value_hex": "0x0098AA09"
+          },
+          {
+            "tag_offset": 20,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 21,
+            "value": 10007507,
+            "value_hex": "0x0098B3D3"
+          },
+          {
+            "tag_offset": 25,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 26,
+            "value": 10005301,
+            "value_hex": "0x0098AB35"
+          },
+          {
+            "tag_offset": 30,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 31,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 35,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 36,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 40,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 41,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 45,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 46,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 50,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0xEF7F4737"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 220,
+          "frame_index": 70,
+          "frame_stream_offset": 8759,
+          "capture_packet_index": 232,
+          "capture_time_us": 1356922134897153,
+          "capture_timestamp_utc": "2012-12-31T02:48:54.897153Z",
+          "outer_timestamp_or_seq_hex": "52a2dcee3b010000",
+          "outer_value": 1356922135122,
+          "outer_frame_size": 125,
+          "inflated_frame_body_size": 176,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "5ed68a72a681f8839043a6e5ad03c833e5f6edae9e2f312275da5e6f8a025049",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "selectRcp"
+          },
+          {
+            "tag_offset": 16,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 17,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 21,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 22,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          }
+        ],
+        "end_tag_offset": 26,
+        "method": "selectRcp",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 181,
+          "frame_index": 75,
+          "frame_stream_offset": 13424,
+          "capture_packet_index": 237,
+          "capture_time_us": 1356922135287645,
+          "capture_timestamp_utc": "2012-12-31T02:48:55.287645Z",
+          "outer_timestamp_or_seq_hex": "f7a2dcee3b010000",
+          "outer_value": 1356922135287,
+          "outer_frame_size": 320,
+          "inflated_frame_body_size": 304,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 10000,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "960ddc446a68b9f97745817f3391d7ca2cabadf50f24e8c6ce95ad4b0050cb66",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 1,
+            "value_hex": "0x00000001"
+          }
+        ],
+        "end_tag_offset": 5,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0x8649D125"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 222,
+          "frame_index": 72,
+          "frame_stream_offset": 8942,
+          "capture_packet_index": 242,
+          "capture_time_us": 1356922135818310,
+          "capture_timestamp_utc": "2012-12-31T02:48:55.818310Z",
+          "outer_timestamp_or_seq_hex": "0da5dcee3b010000",
+          "outer_value": 1356922135821,
+          "outer_frame_size": 138,
+          "inflated_frame_body_size": 176,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "c4392589b87f2ba1a0aaca4128d231baf79535f5f132e4f207cb3c6ebaf493e0",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "confirmRcp"
+          },
+          {
+            "tag_offset": 17,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 18,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 22,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 23,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          },
+          {
+            "tag_offset": 27,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 28,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 32,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 33,
+            "value": 1000007,
+            "value_hex": "0x000F4247"
+          },
+          {
+            "tag_offset": 37,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 38,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 42,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 43,
+            "value": 1000005,
+            "value_hex": "0x000F4245"
+          },
+          {
+            "tag_offset": 47,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 48,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 52,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 53,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 57,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 58,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 62,
+        "method": "confirmRcp",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 212,
+          "frame_index": 87,
+          "frame_stream_offset": 15552,
+          "capture_packet_index": 274,
+          "capture_time_us": 1356922139538765,
+          "capture_timestamp_utc": "2012-12-31T02:48:59.538765Z",
+          "outer_timestamp_or_seq_hex": "92b3dcee3b010000",
+          "outer_value": 1356922139538,
+          "outer_frame_size": 264,
+          "inflated_frame_body_size": 248,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "e07fecf31cb0014baf5320a960eba0c27a12461c3d7b786e9e3dab402a8d5633",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 3,
+            "type": "boolean",
+            "value": true
+          }
+        ],
+        "end_tag_offset": 1,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0xBFC25DBE"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 818,
+          "frame_index": 195,
+          "frame_stream_offset": 25944,
+          "capture_packet_index": 658,
+          "capture_time_us": 1356922185871306,
+          "capture_timestamp_utc": "2012-12-31T02:49:45.871306Z",
+          "outer_timestamp_or_seq_hex": "0669ddee3b010000",
+          "outer_value": 1356922185990,
+          "outer_frame_size": 173,
+          "inflated_frame_body_size": 288,
+          "subevent_index": 2,
+          "subevent_offset": 112,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "3f0339e613398d18d9afddebe6e6f6fcd2a346a2611fe9629385a3236ad8115a",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "askContinueLocalleve"
+          },
+          {
+            "tag_offset": 27,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 28,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 32,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 33,
+            "value": 120202,
+            "value_hex": "0x0001D58A"
+          },
+          {
+            "tag_offset": 37,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 38,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          },
+          {
+            "tag_offset": 42,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 43,
+            "value": 1,
+            "value_hex": "0x00000001"
+          },
+          {
+            "tag_offset": 47,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 48,
+            "value": 3,
+            "value_hex": "0x00000003"
+          },
+          {
+            "tag_offset": 52,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 53,
+            "value": 4,
+            "value_hex": "0x00000004"
+          }
+        ],
+        "end_tag_offset": 57,
+        "method": "askContinueLocalleve",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 427,
+          "frame_index": 193,
+          "frame_stream_offset": 31512,
+          "capture_packet_index": 682,
+          "capture_time_us": 1356922189140174,
+          "capture_timestamp_utc": "2012-12-31T02:49:49.140174Z",
+          "outer_timestamp_or_seq_hex": "5175ddee3b010000",
+          "outer_value": 1356922189137,
+          "outer_frame_size": 320,
+          "inflated_frame_body_size": 304,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "5e7b55c18cec4653b2b891d66c82080c3ab3793e32610a25369b45027bb594d0",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 1,
+            "value_hex": "0x00000001"
+          }
+        ],
+        "end_tag_offset": 5,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0x8649D125"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 1572,
+          "frame_index": 362,
+          "frame_stream_offset": 48794,
+          "capture_packet_index": 1240,
+          "capture_time_us": 1356922255590237,
+          "capture_timestamp_utc": "2012-12-31T02:50:55.590237Z",
+          "outer_timestamp_or_seq_hex": "7c79deee3b010000",
+          "outer_value": 1356922255740,
+          "outer_frame_size": 173,
+          "inflated_frame_body_size": 288,
+          "subevent_index": 2,
+          "subevent_offset": 112,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "de6b8a60dbfc737986d651cf576910fda5991ef31e6b37a06331fc227ee86cdd",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "askContinueLocalleve"
+          },
+          {
+            "tag_offset": 27,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 28,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 32,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 33,
+            "value": 120202,
+            "value_hex": "0x0001D58A"
+          },
+          {
+            "tag_offset": 37,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 38,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          },
+          {
+            "tag_offset": 42,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 43,
+            "value": 2,
+            "value_hex": "0x00000002"
+          },
+          {
+            "tag_offset": 47,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 48,
+            "value": 3,
+            "value_hex": "0x00000003"
+          },
+          {
+            "tag_offset": 52,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 53,
+            "value": 3,
+            "value_hex": "0x00000003"
+          }
+        ],
+        "end_tag_offset": 57,
+        "method": "askContinueLocalleve",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 743,
+          "frame_index": 347,
+          "frame_stream_offset": 54880,
+          "capture_packet_index": 1271,
+          "capture_time_us": 1356922258781388,
+          "capture_timestamp_utc": "2012-12-31T02:50:58.781388Z",
+          "outer_timestamp_or_seq_hex": "5885deee3b010000",
+          "outer_value": 1356922258776,
+          "outer_frame_size": 264,
+          "inflated_frame_body_size": 248,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "782c7eef1781865cef195c2f68734abed13ba8883e079a44bd08c0b4b38540ba",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 1,
+            "value_hex": "0x00000001"
+          }
+        ],
+        "end_tag_offset": 5,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0x8649D125"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 2093,
+          "frame_index": 464,
+          "frame_stream_offset": 63083,
+          "capture_packet_index": 1581,
+          "capture_time_us": 1356922297470013,
+          "capture_timestamp_utc": "2012-12-31T02:51:37.470013Z",
+          "outer_timestamp_or_seq_hex": "b91cdfee3b010000",
+          "outer_value": 1356922297529,
+          "outer_frame_size": 171,
+          "inflated_frame_body_size": 288,
+          "subevent_index": 2,
+          "subevent_offset": 112,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "48d105b768b07f96b39f18fc40611be83faa565d9209f8bc9f19a2f669bd9675",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "askContinueLocalleve"
+          },
+          {
+            "tag_offset": 27,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 28,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 32,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 33,
+            "value": 120202,
+            "value_hex": "0x0001D58A"
+          },
+          {
+            "tag_offset": 37,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 38,
+            "value": 8030420,
+            "value_hex": "0x007A88D4"
+          },
+          {
+            "tag_offset": 42,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 43,
+            "value": 3,
+            "value_hex": "0x00000003"
+          },
+          {
+            "tag_offset": 47,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 48,
+            "value": 3,
+            "value_hex": "0x00000003"
+          },
+          {
+            "tag_offset": 52,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 53,
+            "value": 2,
+            "value_hex": "0x00000002"
+          }
+        ],
+        "end_tag_offset": 57,
+        "method": "askContinueLocalleve",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 921,
+          "frame_index": 438,
+          "frame_stream_offset": 68248,
+          "capture_packet_index": 1595,
+          "capture_time_us": 1356922299499718,
+          "capture_timestamp_utc": "2012-12-31T02:51:39.499718Z",
+          "outer_timestamp_or_seq_hex": "4424dfee3b010000",
+          "outer_value": 1356922299460,
+          "outer_frame_size": 136,
+          "inflated_frame_body_size": 120,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 0,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "d2d0dc081042aad5160225fedb76dba5d31d28cd94b7a9d2cf99418d02368d2d",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 2,
+            "value_hex": "0x00000002"
+          }
+        ],
+        "end_tag_offset": 5,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0x024C44F5"
+      }
+    },
+    {
+      "server_call": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "s2c",
+          "direction_event_index": 2107,
+          "frame_index": 469,
+          "frame_stream_offset": 63700,
+          "capture_packet_index": 1597,
+          "capture_time_us": 1356922299842199,
+          "capture_timestamp_utc": "2012-12-31T02:51:39.842199Z",
+          "outer_timestamp_or_seq_hex": "9b26dfee3b010000",
+          "outer_value": 1356922300059,
+          "outer_frame_size": 120,
+          "inflated_frame_body_size": 176,
+          "subevent_index": 0,
+          "subevent_offset": 0,
+          "subevent_size": 176,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 4275232768,
+          "inner_header_word0": 20,
+          "opcode": "0x0130"
+        },
+        "application_size": 144,
+        "application_sha256": "5d86942a90c9fe60dc62d5bc121d530f41701093c27a7dc7023b6721954d56d7",
+        "parameter_application_offset": 73,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 1,
+            "value": 2700403203,
+            "value_hex": "0xA0F4E203"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 2,
+            "type": "string",
+            "value_offset": 6,
+            "value": "start"
+          },
+          {
+            "tag_offset": 12,
+            "tag": 6,
+            "type": "actor",
+            "value_offset": 13,
+            "value": 2700105201,
+            "value_hex": "0xA0F055F1"
+          },
+          {
+            "tag_offset": 17,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 18,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 22,
+            "tag": 4,
+            "type": "boolean",
+            "value": false
+          },
+          {
+            "tag_offset": 23,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 24,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 28,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 29,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 33,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 34,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 38,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 39,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 43,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 44,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 48,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 49,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 53,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 54,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 58,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 59,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 63,
+        "method": "start",
+        "owner_actor_id_hex": "0xA0F055F1"
+      },
+      "client_update": {
+        "location": {
+          "capture": "local_leve_complete.pcapng",
+          "lane_index": 0,
+          "lane": "main",
+          "direction": "c2s",
+          "direction_event_index": 948,
+          "frame_index": 450,
+          "frame_stream_offset": 70128,
+          "capture_packet_index": 1658,
+          "capture_time_us": 1356922303922052,
+          "capture_timestamp_utc": "2012-12-31T02:51:43.922052Z",
+          "outer_timestamp_or_seq_hex": "8c35dfee3b010000",
+          "outer_value": 1356922303884,
+          "outer_frame_size": 264,
+          "inflated_frame_body_size": 248,
+          "subevent_index": 1,
+          "subevent_offset": 64,
+          "subevent_size": 120,
+          "subevent_type": 3,
+          "transport_source_actor_id": 43723073,
+          "transport_target_actor_id": 43723073,
+          "transport_counter": 59958992,
+          "inner_header_word0": 20,
+          "opcode": "0x012E"
+        },
+        "application_size": 88,
+        "application_sha256": "3c078e99230dfc84a1fe00e66a04ad3cf544efef70035403f1fecbfd045cd6fa",
+        "parameter_application_offset": 17,
+        "decoded_parameters": [
+          {
+            "tag_offset": 0,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 1,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 5,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 6,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 10,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 11,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 15,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 16,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 20,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 21,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 25,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 26,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 30,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 31,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 35,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 36,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 40,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 41,
+            "value": 0,
+            "value_hex": "0x00000000"
+          },
+          {
+            "tag_offset": 45,
+            "tag": 0,
+            "type": "integer",
+            "value_offset": 46,
+            "value": 0,
+            "value_hex": "0x00000000"
+          }
+        ],
+        "end_tag_offset": 50,
+        "trigger_actor_id_hex": "0x029B2941",
+        "server_codes_hex": "0x25800000",
+        "application_byte_16": 0,
+        "parameter_crc32_hex": "0x2319D7C0"
+      }
+    }
+  ],
+  "main_s2c_start_call_packets": [
+    128,
+    201,
+    1597
+  ],
+  "association": "Each client_update is the first main-lane c2s 0x012E whose frame-completion packet follows that of the server_call, with no other delegateCommand call completing between them. 0x012E carries no method name or owner identified here, so the join is capture-order context, not a proved callback pairing.",
+  "boundary": "Values are typed wire observations. Their meaning as menu results, slot selections or item references is not established by this capture."
+}
