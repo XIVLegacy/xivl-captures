@@ -82,6 +82,34 @@ EXPECTED_REPLIES = [
 ]
 
 
+# Prompt call packet, then each following main s2c call and the update after it.
+EXPECTED_CONTINUATIONS = [
+    (
+        658,
+        [1],
+        [
+            (687, "closeCraftStartWidget", [], 690, [None]),
+            (728, "openCraftProgressWidget", [100, 0, 0], 731, [None]),
+        ],
+    ),
+    (
+        1240,
+        [1],
+        [
+            (1285, "closeCraftStartWidget", [], 1288, [None]),
+            (1311, "openCraftProgressWidget", [100, 0, 0], 1315, [None]),
+        ],
+    ),
+    (
+        1581,
+        [2],
+        [
+            (1597, "start", [0, False] + [0] * 8, 1658, [0] * 10),
+        ],
+    ),
+]
+
+
 def decode_parameters(blob: bytes) -> tuple[list[dict], int]:
     """Decode only the tag forms present in this bounded parameter block."""
     if len(blob) != PARAMETER_SIZE:
@@ -803,6 +831,125 @@ def build_replies(events: list[dict]) -> dict:
     }
 
 
+def build_continuations(events: list[dict]) -> dict:
+    """Retain the delegated calls that follow each continue prompt reply."""
+    main = [event for event in events if event["lane_index"] == 0]
+    calls = sorted(
+        (
+            event
+            for event in main
+            if event["direction"] == "s2c"
+            and event["opcode_value"] == 0x0130
+            and application_bytes(event)[0x29:PARAMETER_OFFSET].split(b"\0", 1)[0]
+            == b"delegateCommand"
+        ),
+        key=lambda event: event["capture_packet_index"],
+    )
+    updates = sorted(
+        (
+            event
+            for event in main
+            if event["direction"] == "c2s" and event["opcode_value"] == 0x012E
+        ),
+        key=lambda event: event["capture_packet_index"],
+    )
+
+    def typed(event: dict, offset: int) -> list:
+        app = application_bytes(event)
+        values, _ = decode_parameters(app[offset : offset + PARAMETER_SIZE])
+        return [(type(row["value"]), row["value"]) for row in values]
+
+    def expect(values: list) -> list:
+        return [(type(value), value) for value in values]
+
+    def locator(event: dict) -> dict:
+        return {
+            key: event[key]
+            for key in ("frame_index", "subevent_index", "capture_packet_index")
+        }
+
+    def following_update(packet: int) -> dict:
+        return next(row for row in updates if row["capture_packet_index"] > packet)
+
+    prompts = []
+    for prompt_packet, reply, expected in EXPECTED_CONTINUATIONS:
+        index = next(
+            i
+            for i, event in enumerate(calls)
+            if event["capture_packet_index"] == prompt_packet
+        )
+        prompt = calls[index]
+        if typed(prompt, PARAMETER_OFFSET)[1] != (str, "askContinueLocalleve"):
+            raise ValueError("continue prompt call changed")
+        answer = following_update(prompt_packet)
+        if typed(answer, 17) != expect(reply):
+            raise ValueError("continue prompt reply changed")
+        following = []
+        for event, row in zip(calls[index + 1 :], expected):
+            packet, method, supplied, update_packet, client = row
+            observed = typed(event, PARAMETER_OFFSET)
+            update = following_update(packet)
+            if (
+                event["capture_packet_index"] != packet
+                or observed != expect([0xA0F4E203, method, 0xA0F055F1, *supplied])
+                or update["capture_packet_index"] != update_packet
+                or typed(update, 17) != expect(client)
+            ):
+                raise ValueError("call after continue prompt changed")
+            following.append(
+                {
+                    "method": method,
+                    "server_call": locator(event),
+                    "call_parameters": supplied,
+                    "client_update": locator(update),
+                    "client_parameters": client,
+                }
+            )
+        if len(following) != len(expected):
+            raise ValueError("call after continue prompt is absent")
+        prompts.append(
+            {
+                "prompt_call": locator(prompt),
+                "reply_update": locator(answer),
+                "reply_parameters": reply,
+                "following_calls": following,
+            }
+        )
+    ends = [
+        event
+        for event in main
+        if event["direction"] == "s2c"
+        and event["opcode_value"] == 0x0131
+        and event["capture_packet_index"] > 1581
+    ]
+    end = min(ends, key=lambda event: event["capture_packet_index"])
+    if end["capture_packet_index"] != 1664 or any(
+        1597 < event["capture_packet_index"] < 1664 for event in calls
+    ):
+        raise ValueError("event end after the last prompt changed")
+    if application_bytes(end)[9:26] != b"commandJudgeMode\0":
+        raise ValueError("ended event name changed")
+    return {
+        "schema_version": 1,
+        "study": STUDY,
+        "input": {
+            "source": "pcap-1.23b",
+            "capture": CAPTURE,
+            "size_bytes": CAPTURE_SIZE,
+            "sha256": CAPTURE_SHA256,
+            "manifest": "sources/pcap-1.23b/manifest.yaml",
+        },
+        "prompts": prompts,
+        "event_end_after_last_prompt": {
+            "opcode": "0x0131",
+            "event_name": "commandJudgeMode",
+            **locator(end),
+        },
+        "association": "Calls are consecutive main-lane s2c 0x0130 delegateCommand calls in capture order. Each update is the first main-lane c2s 0x012E whose frame-completion packet follows. The join is capture-order context, not a proved callback pairing.",
+        "boundary": "Values are typed wire observations. The capture does not name the menu choice that a reply value stands for or expose the server rule.",
+    }
+
+
 def build_outputs(path: Path, repo: Path = REPO_ROOT) -> dict[str, bytes]:
     data = path.read_bytes()
     if len(data) != CAPTURE_SIZE or hashlib.sha256(data).hexdigest() != CAPTURE_SHA256:
@@ -921,6 +1068,7 @@ def build_outputs(path: Path, repo: Path = REPO_ROOT) -> dict[str, bytes]:
             "exchanges.json": build_exchanges(events),
             "progression.json": build_progression(events),
             "replies.json": build_replies(events),
+            "continuations.json": build_continuations(events),
         }.items()
     }
 

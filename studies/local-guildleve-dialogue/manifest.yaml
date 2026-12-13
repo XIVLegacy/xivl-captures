@@ -29,7 +29,7 @@ notes: >-
   120202 or establishing a source-column selector. Runtime scheduler execution
   remains unestablished. Selected confirmLeve, askContinueLocalleve and craft
   start widget calls are retained with the client EventUpdate that follows each
-  in capture order.
+  in capture order, as are the calls that follow each continue prompt reply.
 source_refs:
 - source: pcap-1.23b
   citation: sources/pcap-1.23b/manifest.yaml
@@ -39,9 +39,11 @@ primary_paths:
 - derived/exchanges.json
 - derived/progression.json
 - derived/replies.json
+- derived/continuations.json
 canonical_evidence:
 - derived/calls.json
 - derived/accounting.json
 - derived/exchanges.json
 - derived/progression.json
 - derived/replies.json
+- derived/continuations.json

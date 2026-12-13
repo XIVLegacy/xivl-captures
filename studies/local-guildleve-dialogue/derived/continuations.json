@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "study": "local-guildleve-dialogue",
+  "input": {
+    "source": "pcap-1.23b",
+    "capture": "local_leve_complete.pcapng",
+    "size_bytes": 358296,
+    "sha256": "4f0793f354140478725bf2c30642a3458a854460f47fb11a7af635c8881d95cd",
+    "manifest": "sources/pcap-1.23b/manifest.yaml"
+  },
+  "prompts": [
+    {
+      "prompt_call": {
+        "frame_index": 195,
+        "subevent_index": 2,
+        "capture_packet_index": 658
+      },
+      "reply_update": {
+        "frame_index": 193,
+        "subevent_index": 1,
+        "capture_packet_index": 682
+      },
+      "reply_parameters": [
+        1
+      ],
+      "following_calls": [
+        {
+          "method": "closeCraftStartWidget",
+          "server_call": {
+            "frame_index": 205,
+            "subevent_index": 0,
+            "capture_packet_index": 687
+          },
+          "call_parameters": [],
+          "client_update": {
+            "frame_index": 195,
+            "subevent_index": 1,
+            "capture_packet_index": 690
+          },
+          "client_parameters": [
+            null
+          ]
+        },
+        {
+          "method": "openCraftProgressWidget",
+          "server_call": {
+            "frame_index": 213,
+            "subevent_index": 0,
+            "capture_packet_index": 728
+          },
+          "call_parameters": [
+            100,
+            0,
+            0
+          ],
+          "client_update": {
+            "frame_index": 206,
+            "subevent_index": 1,
+            "capture_packet_index": 731
+          },
+          "client_parameters": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "prompt_call": {
+        "frame_index": 362,
+        "subevent_index": 2,
+        "capture_packet_index": 1240
+      },
+      "reply_update": {
+        "frame_index": 347,
+        "subevent_index": 1,
+        "capture_packet_index": 1271
+      },
+      "reply_parameters": [
+        1
+      ],
+      "following_calls": [
+        {
+          "method": "closeCraftStartWidget",
+          "server_call": {
+            "frame_index": 369,
+            "subevent_index": 0,
+            "capture_packet_index": 1285
+          },
+          "call_parameters": [],
+          "client_update": {
+            "frame_index": 349,
+            "subevent_index": 1,
+            "capture_packet_index": 1288
+          },
+          "client_parameters": [
+            null
+          ]
+        },
+        {
+          "method": "openCraftProgressWidget",
+          "server_call": {
+            "frame_index": 380,
+            "subevent_index": 0,
+            "capture_packet_index": 1311
+          },
+          "call_parameters": [
+            100,
+            0,
+            0
+          ],
+          "client_update": {
+            "frame_index": 360,
+            "subevent_index": 1,
+            "capture_packet_index": 1315
+          },
+          "client_parameters": [
+            null
+          ]
+        }
+      ]
+    },
+    {
+      "prompt_call": {
+        "frame_index": 464,
+        "subevent_index": 2,
+        "capture_packet_index": 1581
+      },
+      "reply_update": {
+        "frame_index": 438,
+        "subevent_index": 0,
+        "capture_packet_index": 1595
+      },
+      "reply_parameters": [
+        2
+      ],
+      "following_calls": [
+        {
+          "method": "start",
+          "server_call": {
+            "frame_index": 469,
+            "subevent_index": 0,
+            "capture_packet_index": 1597
+          },
+          "call_parameters": [
+            0,
+            false,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "client_update": {
+            "frame_index": 450,
+            "subevent_index": 1,
+            "capture_packet_index": 1658
+          },
+          "client_parameters": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "event_end_after_last_prompt": {
+    "opcode": "0x0131",
+    "event_name": "commandJudgeMode",
+    "frame_index": 480,
+    "subevent_index": 2,
+    "capture_packet_index": 1664
+  },
+  "association": "Calls are consecutive main-lane s2c 0x0130 delegateCommand calls in capture order. Each update is the first main-lane c2s 0x012E whose frame-completion packet follows. The join is capture-order context, not a proved callback pairing.",
+  "boundary": "Values are typed wire observations. The capture does not name the menu choice that a reply value stands for or expose the server rule."
+}
