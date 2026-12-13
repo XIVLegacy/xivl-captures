@@ -63,6 +63,25 @@ not identify an owned objective-actor roster or assign combat roles to its
 members. Event owners name the selected interaction endpoints, without
 authenticating page collection or a kill callback.
 
+## Completion notice
+
+The levequest completion reaches the recipient as two records that carry the
+same text row and Guildleve ID, ahead of the Director finish properties.
+
+| Completing packet | Direction / opcode | Frame / subevent | Stream offset | Observation |
+| ---: | --- | --- | ---: | --- |
+| 5220 | s2c `0x0133` | 3359 / 0 | 415926 | Data packet `attention`, world master `0x5FF80001`, an empty string, text ID 50023 and integer 12487. |
+| 5220 | s2c `0x0167` | 3359 / 1 | 415926 | World master message with text ID 50023, log type `0x20` and one integer parameter, 12487. |
+| 5244 | s2c `0x0137` | 3374 / 0 | 418150 | Director finish properties, after both records. |
+
+The application SHA-256 values are
+`47d4e5c02e16d2dfd51a57cf588447e5afecf96d3b3868593ba28aa09e927a37` for the
+data packet and
+`16138febaa44a246dec94337064883331cacae0a8af40c0740237d4695fa277a` for the
+message. Text ID 50023 is the levequest completion line of the client's world
+master sheet. One recipient's recording does not show which other players
+receive either record.
+
 ## Client initializer and objective boundaries
 
 The static chain is `PrivateGLBattleOrbNormal -> GuildleveBaseClass ->
