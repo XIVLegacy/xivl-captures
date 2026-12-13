@@ -1,0 +1,31 @@
+id: item-record-quality
+title: Item Record Quality and Modifier Block
+evidence_class: packet-capture
+status: distilled
+content_kind: inventory-mechanic
+tags:
+- inventory
+- item-quality
+- packet-decoding
+search_hints:
+- "0x0148"
+- "0x0149"
+- "0x014A-0x014C"
+- mainQuality
+- HQ item record
+- modifier block
+notes: >-
+  Full-corpus relation between the quality byte of the server item record,
+  its modifier-present flag, and the quality bytes inside the modifier block.
+  Server construction rules are not established.
+source_refs:
+- source: pcap-1.23b
+primary_paths:
+- derived/accounting.json
+canonical_evidence:
+- derived/accounting.json
+distilled:
+  distilled: true
+  checksum_file: derived/checksums.sha256
+  distilled_artifacts:
+  - derived/accounting.json

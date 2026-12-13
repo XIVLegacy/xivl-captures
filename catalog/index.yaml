@@ -1622,6 +1622,26 @@ studies:
   - studies/historical-battlecommand-workbook/derived/evidence-map.md
   source_refs:
   - source: historical-battlecommand-workbook
+- id: item-record-quality
+  title: Item Record Quality and Modifier Block
+  status: distilled
+  evidence_class: packet-capture
+  content_kind: inventory-mechanic
+  tags:
+  - inventory
+  - item-quality
+  - packet-decoding
+  search_hints:
+  - '0x0148'
+  - '0x0149'
+  - 0x014A-0x014C
+  - mainQuality
+  - HQ item record
+  - modifier block
+  primary_paths:
+  - studies/item-record-quality/derived/accounting.json
+  source_refs:
+  - source: pcap-1.23b
 - id: kanican-tables
   title: kanican FFXIV 1.x Combat Theorycrafting - Web Tables
   status: distilled
