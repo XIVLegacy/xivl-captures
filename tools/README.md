@@ -229,8 +229,8 @@ explicit capture paths and default to a priority set when none are given.
   produces `derived/observations.json` and `derived/lane_observations.json`.
 - `extract_payload_samples.py` - samples raw payload bytes per opcode into
   `derived/payload_samples.json`.
-- `extract_property_targets.py` - captures the per-target prefix each
-  SetActorProperty property id appears under in the wire stream.
+- `extract_property_targets.py` - groups SetActorProperty property ids under
+  the target marker that follows their records in the wire stream.
 - `extract_request_response_pairs.py` - correlates c2s opcodes with the s2c
   opcodes that follow within a reply-time window.
 - `extract_sequences.py` - builds per-capture opcode sequences and finds

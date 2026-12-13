@@ -52,8 +52,14 @@ the parser does not extrapolate unobserved `0xa1` through `0xa3` meanings.
 
 `source_actor_id` and `destination_actor_id` are the two wrapped subevent
 header fields. The packet-only study does not rename either as the property
-subject. `target_marker` is independent ASCII stream context. None of these
-fields assigns server behavior.
+subject. `target_marker` is the ASCII marker that closes the record's group: it
+follows the records it covers, and a record with no later marker in the packet
+has an empty value. The client's guildleve script declares `startTime` under
+its `start` work group and `signal` under its `signal` group, and
+`party_battle_leve.pcapng` frames 122 and 3374 carry `startTime` before the
+`guildleveWork/start` marker
+(`https://github.com/XIVLegacy/xivl-client-scripts/blob/main/docs/content-director-ui-contracts.md`).
+None of these fields assigns server behavior.
 `value_u_le` and `value_f32` do not select a semantic interpretation.
 
 ## Evidence gaps
