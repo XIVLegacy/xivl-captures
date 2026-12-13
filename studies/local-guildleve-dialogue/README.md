@@ -20,6 +20,8 @@ server code or selection rule.
 - [Replies](derived/replies.json) join selected craft calls to the client
   EventUpdate that follows each in capture order, as decoded values without
   payload bytes.
+- [Continuations](derived/continuations.json) list the calls that follow each
+  continue prompt reply.
 - [Source manifest](../../sources/pcap-1.23b/manifest.yaml) owns the retained
   capture's provenance and restricted distribution.
 
@@ -279,6 +281,29 @@ Each update is 88 application bytes with trigger `0x029B2941`, server codes
 its 64-byte parameter block at offset 17. `0x012E` carries no method name or
 owner identified here. The join is capture-order context and does not prove a
 callback pairing, a menu choice meaning or item settlement.
+
+### Calls after each continue prompt reply
+
+[Continuations](derived/continuations.json) holds the locators and typed
+values. Each row lists every main-lane s2c `0x0130` `delegateCommand` call
+that follows the reply, in capture order. After reply `1` the list stops at
+`openCraftProgressWidget`.
+
+| Prompt packet | Reply packet and value | Following calls, by capture packet |
+|---:|---|---|
+| 658 | 682, `1` | 687 `closeCraftStartWidget`, 728 `openCraftProgressWidget` with `100, 0, 0` |
+| 1240 | 1271, `1` | 1285 `closeCraftStartWidget`, 1311 `openCraftProgressWidget` with `100, 0, 0` |
+| 1581 | 1595, `2` | 1597 `start` with `0, false, 0, 0, 0, 0, 0, 0, 0, 0` |
+
+No `start`, `selectRcp` or `confirmRcp` call occurs between either reply `1`
+and the `openCraftProgressWidget` call that follows it. The `0x012E` update
+that follows each close and open call in capture order holds `nil`. After the `start` call at packet 1597 the
+client update at packet 1658 holds ten zeros, and the next `0x0131` on the
+s2c stream, at packet 1664, ends `commandJudgeMode` with no other
+`delegateCommand` call in between.
+
+The capture records the values `1` and `2`. It does not name the choice that
+each value stands for.
 
 ### First recorded synthesis actions
 

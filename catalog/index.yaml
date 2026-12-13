@@ -1727,6 +1727,7 @@ studies:
   - studies/local-guildleve-dialogue/derived/exchanges.json
   - studies/local-guildleve-dialogue/derived/progression.json
   - studies/local-guildleve-dialogue/derived/replies.json
+  - studies/local-guildleve-dialogue/derived/continuations.json
   source_refs:
   - source: pcap-1.23b
     citation: sources/pcap-1.23b/manifest.yaml
