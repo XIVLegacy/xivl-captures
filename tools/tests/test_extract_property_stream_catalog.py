@@ -17,14 +17,23 @@ class PropertyStreamCatalogTests(unittest.TestCase):
     def test_property_and_target_marker(self):
         marker = bytes([0x60 + 4]) + b"work"
         record = bytes([2]) + struct.pack("<I", 0x12345678) + b"\x34\x12"
-        block = bytes([len(marker + record)]) + marker + record + bytes(120)
+        block = bytes([len(record + marker)]) + record + marker + bytes(120)
         rows, declared, terminated, consumed = MODULE.parse_records(block)
-        self.assertEqual(declared, len(marker + record))
+        self.assertEqual(declared, len(record + marker))
         self.assertFalse(terminated)
         self.assertEqual(consumed, 1 + declared)
         self.assertEqual(rows[0]["target_marker"], "work")
         self.assertEqual(rows[0]["property_hash"], "0x12345678")
         self.assertEqual(rows[0]["value_u_le"], 0x1234)
+
+    def test_marker_closes_the_group_before_it(self):
+        first = bytes([1]) + struct.pack("<I", 1) + b"\x01"
+        second = bytes([1]) + struct.pack("<I", 2) + b"\x02"
+        third = bytes([1]) + struct.pack("<I", 3) + b"\x03"
+        stream = first + bytes([0x60 + 1]) + b"a" + second
+        stream += bytes([0x60 + 1]) + b"b" + third
+        rows, _, _, _ = MODULE.parse_records(bytes([len(stream)]) + stream)
+        self.assertEqual([row["target_marker"] for row in rows], ["a", "b", ""])
 
     def test_zero_terminator(self):
         rows, declared, terminated, consumed = MODULE.parse_records(bytes([1, 0]))
@@ -34,7 +43,7 @@ class PropertyStreamCatalogTests(unittest.TestCase):
         target = b"charaWork/commandDetailForSelf"
         self.assertEqual(len(target), 30)
         record = bytes([1]) + struct.pack("<I", 0x12345678) + b"\x01"
-        stream = bytes([0xA0]) + target + record
+        stream = record + bytes([0xA0]) + target
         rows, declared, terminated, consumed = MODULE.parse_records(
             bytes([len(stream)]) + stream
         )

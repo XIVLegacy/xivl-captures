@@ -518,7 +518,7 @@
       "selected_records": [
         {
           "stream_offset": 1,
-          "target_marker": "",
+          "target_marker": "work/guildleve",
           "property_hash": "0xcf97c045",
           "value_width": 1,
           "value_hex": "01",
@@ -565,7 +565,7 @@
       "selected_records": [
         {
           "stream_offset": 68,
-          "target_marker": "playerWork/expBonus",
+          "target_marker": "work/guildleve",
           "property_hash": "0x996ebb68",
           "value_width": 1,
           "value_hex": "01",
@@ -612,7 +612,7 @@
       "selected_records": [
         {
           "stream_offset": 39,
-          "target_marker": "charaWork/battleStateForSelf",
+          "target_marker": "playerWork/journal",
           "property_hash": "0x3e8a7bb7",
           "value_width": 4,
           "value_hex": "00000000",
@@ -626,7 +626,7 @@
         },
         {
           "stream_offset": 67,
-          "target_marker": "playerWork/journal",
+          "target_marker": "work/guildleve",
           "property_hash": "0x4f5efe11",
           "value_width": 2,
           "value_hex": "0000",
@@ -640,7 +640,7 @@
         },
         {
           "stream_offset": 74,
-          "target_marker": "playerWork/journal",
+          "target_marker": "work/guildleve",
           "property_hash": "0x996ebb68",
           "value_width": 1,
           "value_hex": "00",
@@ -654,7 +654,7 @@
         },
         {
           "stream_offset": 80,
-          "target_marker": "playerWork/journal",
+          "target_marker": "work/guildleve",
           "property_hash": "0xcf97c045",
           "value_width": 1,
           "value_hex": "00",

@@ -8,7 +8,7 @@
     },
     "property_records": {
       "path": "studies/property-stream-hash-catalog/derived/property-records.csv",
-      "sha256": "244a87a0182c9d3f0b9de253cb7fc454b0f9fd07e2530d6f546b539b7269f437",
+      "sha256": "460648b1131b31788f486119106d2bfb1ff02d7a9cd3d879c20d2455b1d3051b",
       "records": 9307,
       "joined_field_records": 3094
     },

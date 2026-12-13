@@ -42,7 +42,7 @@ outputs:
 - dataset: property_targets
   generator:
     tool: tools/extractors/extract_property_targets.py
-    version: "4"
+    version: "5"
   inputs:
   - source: pcap-1.23b
 - dataset: request_response_pairs

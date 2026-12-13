@@ -4258,7 +4258,7 @@
       },
       "property_records": {
         "path": "studies/property-stream-hash-catalog/derived/property-records.csv",
-        "sha256": "244a87a0182c9d3f0b9de253cb7fc454b0f9fd07e2530d6f546b539b7269f437"
+        "sha256": "460648b1131b31788f486119106d2bfb1ff02d7a9cd3d879c20d2455b1d3051b"
       },
       "status_occurrences": {
         "path": "studies/status-wire-projection-census/derived/occurrences.csv",
@@ -4272,7 +4272,7 @@
       },
       "extract_property_stream_catalog": {
         "path": "tools/extractors/extract_property_stream_catalog.py",
-        "sha256": "0f16f7f7b33704a054e1f72c64599014f77afacb5dc1b54f9469516757d8b029"
+        "sha256": "bb0a9dd1adf424f37bdfe303b1978dbcd9147570543ac166b059af811960dc8f"
       },
       "extract_status_wire_census": {
         "path": "tools/extractors/extract_status_wire_census.py",
