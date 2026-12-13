@@ -77,6 +77,22 @@ supports Aetheryte activation of row 12487, director completion, reward
 presentation, and retirement, but does not connect acceptance to activation or
 prove publisher hand-in, payout, or journal mutation.
 
+## Director 12487 start
+
+The party capture shows the director start without a client event on it. The
+`director-actor-add`, `director-notice-condition` and `director-instantiate`
+rows of `derived/timeline.csv` create actor `0x45100D44` at s2c frame 50. The
+`director-start-time` row writes a nonzero `guildleveWork/start` value from the
+same actor at s2c frame 122.
+
+`director_event_census` in `derived/accounting.json` covers the whole capture.
+No c2s `0x012D` names the director as owner, and no s2c `0x012F` occurs.
+
+The director registers a `noticeEvent` condition, so the capture does not show
+that the client can never start an event on it. It shows one
+`PrivateGLBattleOrbNormal` activation. It does not show what triggered the
+server write or how long the server waited by design.
+
 ## Retail client Director binding for 12487
 
 The party capture directly joins Guildleve 12487 to actor `0x45100D44` and
