@@ -115,12 +115,13 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `elemen-instanced-content-entry-rules`
 
-## inventory-mechanic (3)
+## inventory-mechanic (4)
 
-### Studies (2)
+### Studies (3)
 
 - `c2s-012d-equip-command-tails`
 - `equipment-property-correlation`
+- `item-record-quality`
 
 ### Scenarios (1)
 

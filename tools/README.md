@@ -114,6 +114,10 @@ The supported commands for direct maintainer use are:
   `0x017C` header ids, with the bytes the payload sampler scrubs; add `--check`
   for replay and `--public-shape` to validate retained products without the
   captures.
+- `python tools/extractors/extract_item_record_quality.py` - regenerate the
+  aggregate relation between the item record quality byte and its modifier
+  block; add `--check` for replay and `--public-shape` to validate retained
+  products without the captures.
 - `python tools/extractors/extract_seam_self_blocks.py` - regenerate the self
   s2c `0x00CE` census with the client `0x0007` and `0x00CA` records that follow
   each block. Add `--check` for replay and `--public-shape` to validate
@@ -207,6 +211,8 @@ explicit capture paths and default to a priority set when none are given.
 
 - `extract_c2s_0133_group_request_id.py` - aggregates the c2s `0x0133` group id
   relation and its payload-sampler scrub offsets from capture bytes.
+- `extract_item_record_quality.py` - relates the item record quality byte to
+  the modifier block of the same record.
 - `extract_seam_self_blocks.py` - builds the self `0x00CE` block census and its
   following client records from capture bytes.
 - `extract_content_samples.py` - decodes inventory-list and event-start
