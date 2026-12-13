@@ -2,7 +2,7 @@
   "boundaries": [
     "value_u_le and value_f32 are parallel packet interpretations, not promoted property semantics.",
     "source_actor_id and destination_actor_id are wrapped subevent header fields; the packet-only study does not rename either as the property subject.",
-    "target_marker is independent stream context."
+    "target_marker is the ASCII marker that follows the record's group, empty when none follows."
   ],
   "captures": 37,
   "carrier_opcodes": [

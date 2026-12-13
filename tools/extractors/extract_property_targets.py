@@ -1,4 +1,4 @@
-"""Join opcode 0x0137 property hashes to their active target markers."""
+"""Join opcode 0x0137 property hashes to the target marker closing their group."""
 
 from __future__ import annotations
 
@@ -30,7 +30,7 @@ from extract_gam_keys import (  # type: ignore
 )
 
 # Bump when extraction changes output; record the version in pipelines/*.yaml and derived/*.meta.yaml.
-GENERATOR_VERSION = "4"
+GENERATOR_VERSION = "5"
 
 DEFAULT_OUT = Path(__file__).parent.parent.parent / "derived" / "property_targets.json"
 
@@ -38,7 +38,7 @@ DEFAULT_OUT = Path(__file__).parent.parent.parent / "derived" / "property_target
 def parse_property_block_with_targets(
     buf: bytes,
 ) -> list[tuple[str | None, int, int, bytes]]:
-    """Return property records with the active target, or ``None`` before a marker."""
+    """Return property records with the next target marker, or ``None`` if none follows."""
     out: list[tuple[str | None, int, int, bytes]] = []
     if not buf:
         return out
@@ -46,7 +46,7 @@ def parse_property_block_with_targets(
     end = min(len(buf), 1 + declared_total)
     i = 1
     safety = 0
-    current_target: str | None = None
+    untargeted = 0
     while i < end and safety < 512:
         safety += 1
         b = buf[i]
@@ -56,7 +56,9 @@ def parse_property_block_with_targets(
         if target_marker is not None and i + 1 + target_marker <= end:
             possible = buf[i + 1 : i + 1 + target_marker]
             if all(32 <= x < 127 for x in possible):
-                current_target = possible.decode("ascii")
+                name = possible.decode("ascii")
+                out[untargeted:] = [(name, *rest) for _, *rest in out[untargeted:]]
+                untargeted = len(out)
                 i += 1 + target_marker
                 continue
         size = b
@@ -64,7 +66,7 @@ def parse_property_block_with_targets(
             break
         prop_id = struct.unpack_from("<I", buf, i + 1)[0]
         value = bytes(buf[i + 5 : i + 5 + size])
-        out.append((current_target, prop_id, size, value))
+        out.append((None, prop_id, size, value))
         i += 5 + size
     return out
 

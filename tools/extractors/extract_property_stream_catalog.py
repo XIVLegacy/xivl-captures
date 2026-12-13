@@ -62,7 +62,7 @@ def parse_records(block: bytes) -> tuple[list[dict], int, bool, int]:
     declared = block[0]
     end = min(len(block), 1 + declared)
     pos = 1
-    target: str | None = None
+    untargeted = 0  # first row still waiting for the marker that closes its group
     terminated = False
     while pos < end:
         lead = block[pos]
@@ -73,7 +73,9 @@ def parse_records(block: bytes) -> tuple[list[dict], int, bool, int]:
         if marker_len is not None and pos + 1 + marker_len <= end:
             candidate = block[pos + 1 : pos + 1 + marker_len]
             if all(32 <= byte < 127 for byte in candidate):
-                target = candidate.decode("ascii")
+                for pending in rows[untargeted:]:
+                    pending["target_marker"] = candidate.decode("ascii")
+                untargeted = len(rows)
                 pos += 1 + marker_len
                 continue
         width = lead
@@ -85,7 +87,7 @@ def parse_records(block: bytes) -> tuple[list[dict], int, bool, int]:
         value = block[pos + 5 : pos + 5 + width]
         row = {
             "stream_offset": pos,
-            "target_marker": target or "",
+            "target_marker": "",
             "property_hash": f"0x{prop_hash:08x}",
             "value_width": width,
             "value_hex": value.hex(),
@@ -249,7 +251,7 @@ def scan() -> tuple[list[dict], dict]:
         "boundaries": [
             "value_u_le and value_f32 are parallel packet interpretations, not promoted property semantics.",
             "source_actor_id and destination_actor_id are wrapped subevent header fields; the packet-only study does not rename either as the property subject.",
-            "target_marker is independent stream context.",
+            "target_marker is the ASCII marker that follows the record's group, empty when none follows.",
         ],
     }
     if (packet_count, len(rows), len(by_hash), len(packet_by_capture)) != (
