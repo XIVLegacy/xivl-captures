@@ -126,7 +126,7 @@ def build(paths: list[Path]) -> bytes:
     expected = {m["file"]: m["sha256"] for m in source["members"]}
     if sorted(p.name for p in paths) != sorted(expected):
         raise ValueError("incomplete canonical capture membership")
-    inputs, rows, by_capture = [], [], []
+    inputs, rows, by_capture, recipients = [], [], [], set()
     for path in paths:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if digest != expected[path.name]:
@@ -135,7 +135,10 @@ def build(paths: list[Path]) -> bytes:
         found = []
         for event in events(path):
             if event["direction"] == "s2c" and event["opcode"] in ITEM_COUNTS:
-                found.extend(parse_records(event["app"], event["opcode"]))
+                records = parse_records(event["app"], event["opcode"])
+                if records:
+                    recipients.add(event["destination_actor"])
+                found.extend(records)
         rows.extend(found)
         if found:
             by_capture.append(
@@ -154,6 +157,8 @@ def build(paths: list[Path]) -> bytes:
         "totals": {
             "records": len(rows),
             "distinct_instances": len({(r["instance"], r["catalog_id"]) for r in rows}),
+            "distinct_recipient_actors": len(recipients),
+            "captures_with_records": len(by_capture),
         },
         "by_field_values": tally(rows),
         "by_catalog_family": [

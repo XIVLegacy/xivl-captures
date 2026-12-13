@@ -7,16 +7,17 @@ server-to-client `0x0148` through `0x014C` messages in the 54 captures of
 
 Offsets are relative to the `0x70`-byte item record. The quality byte is at
 `0x28`, the modifier-present flag at `0x29`, and the 64-byte block starts at
-`0x2A`. Block offset 14 is the main quality and offsets 15 through 17 are the
-three sub quality bytes, as
-[the client work layout](https://github.com/XIVLegacy/xivl-decomp/blob/main/docs/script/item-modifier-work.md)
-names them.
+`0x2A`, as `xivl-client-structs:manifests/unmapped_payload_decoding.json`,
+`InventoryItemRecord`, lays them out. Block offset 14 is the main quality and
+offsets 15 through 17 are the three sub quality bytes, as
+`xivl-decomp:docs/script/item-modifier-work.md`, "Member offsets", names them.
 
 ## Findings
 
 The corpus holds 2982 occupied records for 243 distinct instances. An
 instance is a pair of instance id and catalog id. Captures repeat the same
-inventory, so instance counts are the narrower measure.
+inventory, so instance counts are the narrower measure. The records come from
+25 captures and are all addressed to one actor id.
 
 | Record quality | Block present | Main and sub quality | Records | Instances |
 | ---: | --- | --- | ---: | ---: |
@@ -34,10 +35,10 @@ inventory, so instance counts are the narrower measure.
 - Fifteen of those catalog ids occur at quality 2.
 - Records without a block all have a catalog id below 3000000.
 
-The [client work layout](https://github.com/XIVLegacy/xivl-decomp/blob/main/docs/script/item-modifier-work.md)
-shows that a record without a block leaves the item's work bytes as they
-were. It does not make the client read the quality byte at `0x28` as the main
-quality.
+`xivl-decomp:docs/script/item-modifier-work.md`, "Applying the block", shows
+that a record without a block leaves the bytes the client already holds for
+that item id. It records no path that copies the quality byte at `0x28` into
+the main quality.
 
 ## Reproduction and limits
 
@@ -49,6 +50,6 @@ The [accounting](derived/accounting.json) holds counts by field values, catalog
 id range and capture, plus the consumable catalog ids seen at quality 2. It
 carries no instance id, actor id, or timestamp.
 
-The captures come from a small set of characters. They do not establish how a
-server chose the flag, which catalog ids can lack a block, or what a client
+One recipient does not sample other characters. The captures do not establish
+how a server chose the flag, which catalog ids can lack a block, or what a client
 shows for a record that breaks the pattern.

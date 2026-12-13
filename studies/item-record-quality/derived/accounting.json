@@ -222,7 +222,9 @@
   "record_bytes": 112,
   "totals": {
     "records": 2982,
-    "distinct_instances": 243
+    "distinct_instances": 243,
+    "distinct_recipient_actors": 1,
+    "captures_with_records": 25
   },
   "by_field_values": [
     {
