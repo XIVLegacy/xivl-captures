@@ -70,8 +70,12 @@ LOCATORS = [
     ("difficulty-response", "c2s", 34, 1, 0x012E),
     ("activation-confirmation", "s2c", 40, 2, 0x0130),
     ("activation-response", "c2s", 42, 2, 0x012E),
+    ("director-actor-add", "s2c", 50, 0, 0x00CA),
+    ("director-notice-condition", "s2c", 50, 1, 0x016B),
+    ("director-instantiate", "s2c", 50, 17, 0x00CC),
     ("content-group-start", "s2c", 78, 0, 0x017C),
     ("content-members-start", "s2c", 78, 2, 0x0183),
+    ("director-start-time", "s2c", 122, 0, 0x0137),
     ("director-finish-update", "s2c", 3374, 0, 0x0137),
     ("reward-interaction", "c2s", 1763, 1, 0x012D),
     ("reward-presentation", "s2c", 3420, 0, 0x0130),
@@ -153,7 +157,59 @@ def order_rows(rows: list[dict]) -> None:
     )
 
 
+def _director_fields(stage: str, event: dict, app: bytes) -> str:
+    if event["transport_source_actor_id"] != DIRECTOR_ACTOR_ID:
+        raise ValueError(f"director source actor changed at {stage}")
+    if stage == "director-actor-add":
+        return ""
+    if stage == "director-notice-condition":
+        condition = app[2:34].split(b"\0", 1)[0].decode("ascii")
+        if condition != "noticeEvent":
+            raise ValueError(f"unexpected director condition {condition}")
+        return f"condition_name={condition}"
+    if stage == "director-instantiate":
+        class_name = app[0x24:0x44].split(b"\0", 1)[0].decode("ascii")
+        if class_name != "PrivateGLBattleOrbNormal":
+            raise ValueError(f"unexpected director class {class_name}")
+        return f"class_name={class_name}"
+    records = parse_records(app)[0]
+    if [(row["target_marker"], row["property_hash"]) for row in records] != [
+        ("guildleveWork/start", "0xd2c67973")
+    ]:
+        raise ValueError("director start property block shape changed")
+    start_time = records[0]["value_u_le"]
+    if start_time == 0:
+        raise ValueError("director start time is zero")
+    return f"target=guildleveWork/start;property_0xd2c67973={start_time}"
+
+
+def _director_event_census(events: list[dict]) -> dict:
+    def owner(event: dict) -> int:
+        return int.from_bytes(event["sub_body"][20:24], "little")
+
+    starts = [
+        event
+        for event in events
+        if event["direction"] == "c2s" and event.get("opcode_value") == 0x012D
+    ]
+    kicks = [
+        event
+        for event in events
+        if event["direction"] == "s2c" and event.get("opcode_value") == 0x012F
+    ]
+    owned = sum(owner(event) == DIRECTOR_ACTOR_ID for event in starts)
+    if owned or kicks:
+        raise ValueError("an event now names or kicks the director")
+    return {
+        "c2s_event_start_count": len(starts),
+        "c2s_event_start_director_owner_count": owned,
+        "s2c_kick_event_count": len(kicks),
+    }
+
+
 def _fields(stage: str, event: dict, app: bytes) -> str:
+    if stage.startswith("director-") and stage != "director-finish-update":
+        return _director_fields(stage, event, app)
     if event["opcode_value"] == 0x012D:
         trigger = int.from_bytes(app[0:4], "little")
         owner = int.from_bytes(app[4:8], "little")
@@ -306,6 +362,7 @@ def _build_party_outputs(path: Path = CAPTURE) -> dict[str, bytes]:
             "s2c_wrapped_subevents": totals["s2c_wrapped_subevents"],
         },
         "timeline_rows": len(rows),
+        "director_event_census": _director_event_census(events),
         "observed_run_event_functions": sorted(run_functions),
         "publisher_acceptance_functions": publisher_functions,
         "identities": {
@@ -720,6 +777,7 @@ The retained-row activation/completion comparison remains
 | Allowance check or decrement | INSUFFICIENT | No selected callback argument, synchronized property, or adjacent packet is identified as an allowance amount, check, or decrement. A paired allowance-bearing before/after state is required. |
 | Publisher-state mutation | INSUFFICIENT | No packet in the bounded window writes an identified field on owner actor `0x44D8000A`. A named publisher property before/after transition is required. |
 | Director creation or activation | INSUFFICIENT | The acceptance window has no `eventGLStart`, content-group start, director member, or identified director actor. A subsequent structurally linked activation specimen is required. |
+| Director start without a Director EventStart | SUPPORTED WITH BOUNDARIES | In `party_battle_leve.pcapng`, director `0x45100D44` is added at s2c frame 50 with a `noticeEvent` condition and receives a nonzero `guildleveWork/start` value at s2c frame 122. No c2s `0x012D` in the capture names it as owner and no s2c `0x012F` occurs. This is one `PrivateGLBattleOrbNormal` activation. |
 | Regional/local shared contract | REFUTED | Both use EventStart, RunEvent, EventUpdate, synchronized journal work, and EndEvent, but local uses `talkOfferWelcome`/`askOffer*`/`talkOfferDecide`, owner `0x44D80009`, and `work.guildleveId[8]=202`; regional uses `eventTalk*`, owner `0x44D8000A`, and slots 3/4. Only the outer envelope is shared. |
 | Bounded server publisher acceptance | SUPPORTED WITH BOUNDARIES | The capture supports offer cards, selected-card returns, detail confirmation, subsequent offer-list closure, and synchronized insertion of the selected IDs. Offer eligibility, allowance policy, durable persistence, and later activation remain separate requirements. |
 | Hand-in, reward grant, or journal removal | INSUFFICIENT | The acceptance captures end after offer closure and contain no identified hand-in, attributable grant, or nonzero-to-zero accepted-slot transition. The party comparison supports reward presentation only. |
