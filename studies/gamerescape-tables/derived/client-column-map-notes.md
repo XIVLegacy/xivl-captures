@@ -1456,9 +1456,13 @@ item, not equipment**. That is why `populaceCompanyShop.csv` sells barding for s
 while the chocobo lender only changes and displays it (its row 100 says outright
 that buying is someone else's business).
 
-Beyond those ids the file yields one hard number, which is rare in this family: row
-9 requires **at least one class at level 10** to rent a chocobo. Its rental rate and
-duration are runtime arguments, so neither is recoverable. The rest is mechanics
+Beyond those ids the file yields hard numbers, which are rare in this family. Row
+9 requires **at least one class at level 10** to rent a chocobo. Rows 11 and 109
+carry a rental fee of **800 gil** and a duration of **10 minutes** as integer
+literals inside number controls, which a visible-text scan does not see. The
+decode is in `xivl-client-data:docs/shop-family-audit.md`, section
+`Chocobo rental fee and duration text`. These are displayed values, without proof
+of what a server charges. The rest is mechanics
 with no figures - dismounting ends the lease, the rental expiring bucks the rider,
 injury makes the bird flee, and contract extensions are refused (row 65). A personal
 chocobo comes from a company issuance item, is named by the player, and is summoned
@@ -1521,7 +1525,7 @@ family:
 | `populaceCompanyBuffer.csv` | 16 | what Sanction is and how it is granted |
 | `populace.csv` | 4,208 | **nothing** for the map; the `9xxxxxx` test-id prefix |
 | `populaceRetainerManager.csv` | 178 | `xtx_tribe`, which decodes `equipment.70` |
-| `populaceChocoboLender.csv` | 109 | the `2001xxx` key-item ids; icon 798 |
+| `populaceChocoboLender.csv` | 109 | the `2001xxx` key-item ids; icon 798, rental fee and duration text |
 | `populaceBranchsVendor.csv` | 28 | **nothing** |
 | `populaceNMReward.csv` | 83 | 19 literal ids; the id-prefix slot encoding |
 | `populaceWaveAttack.csv` | 22 | **mob side**: names the hamlet militia and the imperial troopers, tying actor race blocks 1900 and 1800 together |

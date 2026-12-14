@@ -96,9 +96,11 @@ owns the operand proof and its vector-lifetime, branch/endian and completed
 invocation limits. Neither 20005 nor location 6 acquires an additional server
 or place meaning here.
 
-The [OrbNormal objective contract](https://github.com/XIVLegacy/xivl-client-scripts/blob/7d09b0f1dfffac8f488c1a24e2f031fbb4fb7757/docs/local-regional-leve-contracts.md#objective-consumption-and-finish)
-owns article slots 3 and 4 selecting `get` and `smash`, inherited four-slot
-`aimNumNow`/`uiState` UI updates, and the signed `signal=-1` finish consumer.
+The OrbNormal objective contract,
+`xivl-client-scripts:docs/local-regional-leve-contracts.md`, section
+`Objective consumption and finish`, owns article slots 1 to 3 selecting `get`
+and slot 4 selecting `smash`, inherited four-slot `aimNumNow`/`uiState` UI
+updates, and the signed `signal=-1` finish consumer.
 The stored aim tuple `3,3,0,0` is recorded in the
 [selected client rows](https://github.com/XIVLegacy/xivl-client-data/blob/68a74fe25eed9069615ab03a52dbac88f0bdd7d5/docs/guildleve-selected-row-values.md#guildleve-rows).
 These are static consumers and fields. They do not authenticate actor
@@ -249,6 +251,22 @@ RemoveActor or initial `0x0137` sourced by `0x45100D45` occurs between
 frames 91 and 122. The separate exact-member query below follows the
 concrete roster beyond that start-time endpoint. It does not expand the
 Director work query or perform a generic class or wave census.
+
+### Objective state changes
+
+The same Director writes `aimNumNow` progressively after the start. Each of the
+three active slots receives `uiState` 2 in the frame and subevent that carry the
+`aimNumNow` value equal to its `aimNum`. Record numbers are `record_index`
+values in
+`studies/property-stream-hash-catalog/derived/property-records.csv`.
+
+| Frame/subevent | Slot | `aimNumNow` | `uiState` | Records |
+| --- | ---: | ---: | ---: | --- |
+| 2282/0 | 1 | 3 of 3 | 2 | 6858, 6859 |
+| 2868/0 | 0 | 3 of 3 | 2 | 7344, 7345 |
+| 3330/1 | 3 | 2 of 2 | 2 | 7683, 7684 |
+
+The capture holds no `uiState` 2 write for a slot below its target.
 
 ### Map and session boundary
 
