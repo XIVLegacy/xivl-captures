@@ -30,6 +30,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Land-gathering observed sequence](land-gathering-observed-sequence.md)
 - [Fisher exit state and recipient evidence](fisher-exit-state-observations.md)
 - [Selected class action behavior evidence](class-action-behavior-evidence.md)
+- [Guildleve search point actor](guildleve-search-point-actor.md)
 
 ## AI-agent policy
 
