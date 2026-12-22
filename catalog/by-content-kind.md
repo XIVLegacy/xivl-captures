@@ -26,7 +26,11 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `action-mechanic-combat-and-actions`
 
-## aetheryte-mechanic (1)
+## aetheryte-mechanic (2)
+
+### Studies (1)
+
+- `teleport-favored-destinations`
 
 ### Scenarios (1)
 

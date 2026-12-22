@@ -3,7 +3,11 @@
 Generated from `catalog/index.yaml`. Axis: `system` (cross-cutting 1.x systems
 such as guildleve, behest, battle-regimen, grand-company).
 
-## aetheryte-travel (1)
+## aetheryte-travel (2)
+
+### Studies (1)
+
+- `teleport-favored-destinations`
 
 ### Scenarios (1)
 

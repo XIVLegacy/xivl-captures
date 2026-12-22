@@ -289,6 +289,13 @@ sources:
   original_state: in-repo
   storage_id: repo
   member_count: 1
+- id: teleport-favored-destinations
+  title: Teleport Cost, Favored Destination and Journal Frames
+  evidence_class: notes-and-transcripts
+  distribution: public
+  original_state: in-repo
+  storage_id: repo
+  member_count: 1
 studies:
 - id: armoire-event-caller-census
   title: Armoire Event Caller Census
@@ -2726,6 +2733,37 @@ studies:
   - studies/status-wire-projection-census/derived/verdicts.md
   source_refs:
   - source: pcap-1.23b
+- id: teleport-favored-destinations
+  title: Favored Destinations, Teleport Anima Cost and Full Quest Journal
+  status: distilled
+  evidence_class: notes-and-transcripts
+  content_kind: aetheryte-mechanic
+  system: aetheryte-travel
+  tags:
+  - video-breakdown
+  - teleport
+  - anima
+  - favored-destination
+  - atomos
+  - quest-journal
+  - patch-1.23b
+  search_hints:
+  - Favored Destinations
+  - camp gatewarden fee
+  - orange aetheryte
+  - Atomos free teleport
+  - SpecialEventWork 20
+  - worldMaster 25234
+  - processReleaseQuest
+  - anima cost aetherial gate
+  primary_paths:
+  - studies/teleport-favored-destinations/derived/evidence-map.md
+  source_refs:
+  - source: teleport-favored-destinations
+  - source: pcap-1.23b
+    citation: sources/pcap-1.23b/manifest.yaml
+  - source: elemen-zone-guide
+  - source: gamerescape-tables
 - id: weather-000d-wire
   title: Map Weather 0x000D Wire Contract
   status: distilled
