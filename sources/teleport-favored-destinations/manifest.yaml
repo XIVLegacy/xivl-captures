@@ -1,0 +1,39 @@
+id: teleport-favored-destinations
+title: Teleport Cost, Favored Destination and Journal Frames
+evidence_class: notes-and-transcripts
+distribution: public
+provenance:
+  sources:
+  - title: Let's Play Final Fantasy XIV [588] Patch 1.23B is here! Atmos and Grand Company Seal Madness
+    url: https://www.youtube.com/watch?v=JP95_lvGtpc
+    site: YouTube
+    uploader: WotgAshiee
+    published: 2012-10-23
+  - title: 106 Let's Play Final Fantasy XIV - Patch 1.23b Atomos - All White Mage Quests Complete
+    url: https://www.youtube.com/watch?v=4ts_XRMROzM
+    site: YouTube
+    uploader: ILLZEBRAlol
+    published: 2012-09-21
+  - title: 'FFXIV End Update: Ul''dah Beseiged!'
+    url: https://www.youtube.com/watch?v=Y8pxJGGprwI
+    site: YouTube
+    uploader: ArkhamNative
+    published: 2012-11-02
+  - title: UBoBbrbZmJY
+    url: https://www.youtube.com/watch?v=UBoBbrbZmJY
+    site: YouTube
+    published: 2012-11-12
+  - title: Final Fantasy XIV (14) Dalamud is falling! (Nov 7th)
+    url: https://www.youtube.com/watch?v=Nwh_kRtCaXM
+    site: YouTube
+    uploader: Ryligh Kell
+    published: 2012-11-08
+storage:
+  original_state: in-repo
+  storage_id: repo
+  path: objects/
+  notes: The videos are not archived. The in-repository member is a frame-limited observation record.
+members:
+- file: teleport_menu_video_observations.md
+  sha256: b19d60528e99b0b178978e742d14b052c4f5eec6a9d9de40b4f8808e7f7598a9
+  size_bytes: 4024

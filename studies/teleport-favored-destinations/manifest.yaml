@@ -1,0 +1,40 @@
+id: teleport-favored-destinations
+title: Favored Destinations, Teleport Anima Cost and Full Quest Journal
+evidence_class: notes-and-transcripts
+status: distilled
+content_kind: aetheryte-mechanic
+system: aetheryte-travel
+source_refs:
+- source: teleport-favored-destinations
+- source: pcap-1.23b
+  citation: sources/pcap-1.23b/manifest.yaml
+- source: elemen-zone-guide
+- source: gamerescape-tables
+primary_paths:
+- derived/evidence-map.md
+canonical_evidence:
+- derived/evidence-map.md
+tags:
+- video-breakdown
+- teleport
+- anima
+- favored-destination
+- atomos
+- quest-journal
+- patch-1.23b
+search_hints:
+- Favored Destinations
+- camp gatewarden fee
+- orange aetheryte
+- Atomos free teleport
+- SpecialEventWork 20
+- worldMaster 25234
+- processReleaseQuest
+- anima cost aetherial gate
+notes: >-
+  Joins packet operands, client data, official notes and 1.x video frames.
+  Each claim in the evidence map carries its own evidence class.
+distilled:
+  distilled: true
+  distilled_artifacts:
+  - derived/evidence-map.md

@@ -103,6 +103,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Retail NPC and Self-Repair Contract](../studies/retail-repair-contract/)
 - [The Bowl of Embers (Ifrit) - Video Breakdown](../studies/primal-battle-ifrit-bowl-of-embers/)
 - [Lord Errant - Sampled Video Observations](../studies/main-scenario-lord-errant-video-breakdown/)
+- [Favored Destinations, Teleport Anima Cost and Full Quest Journal](../studies/teleport-favored-destinations/)
 - [Toll of the Warden - Sampled Video Observations](../studies/main-scenario-toll-warden-video-breakdown/)
 - [Impish Impositions - Sampled 2011 Video Observations](../studies/seasonal-impish-impositions-video-breakdown/)
 
