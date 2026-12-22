@@ -31,6 +31,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Fisher exit state and recipient evidence](fisher-exit-state-observations.md)
 - [Selected class action behavior evidence](class-action-behavior-evidence.md)
 - [Guildleve search point actor](guildleve-search-point-actor.md)
+- [Actor potential observations](actor-potential-observations.md)
 
 ## AI-agent policy
 
