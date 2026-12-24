@@ -46,8 +46,16 @@ REDACTED_CLASSES = [
     "character and session names",
     "network addresses and ports",
     "cryptographic keys and key inputs",
-    "opaque payload values and plaintext hashes",
+    "payload values outside the session response header",
+    "plaintext hashes",
 ]
+SESSION_RESPONSE_OPCODE = 12
+GAME_MESSAGE_HEADER_LENGTH = 16
+SESSION_RESPONSE_HEADER = {
+    "innerOpcode": SESSION_RESPONSE_OPCODE,
+    "payloadOffset": GAME_MESSAGE_HEADER_LENGTH,
+    "bytes": [1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 2, 0x99, 0, 0, 0, 0],
+}
 HEX_SECRET_RE = re.compile(r"(?i)(?<![0-9a-f])[0-9a-f]{32,}(?![0-9a-f])")
 IPV4_RE = re.compile(r"(?<!\d)(?:\d{1,3}\.){3}\d{1,3}(?!\d)")
 
@@ -175,10 +183,11 @@ def _parse_direction(
     direction: str,
     client_number: int,
     ticket_field: bytes,
-) -> tuple[dict, list[bytes]]:
+) -> tuple[dict, list[bytes], list[bytes]]:
     offset = 0
     frames = []
     acknowledgement_records = []
+    response_headers = []
     while offset < len(stream):
         if offset + OUTER_HEADER_LENGTH > len(stream):
             raise ValueError("lobby stream ends inside an outer header")
@@ -233,6 +242,12 @@ def _parse_direction(
                 if len(plaintext) < 16:
                     raise ValueError("type-0x0003 payload lacks its inner header")
                 record["innerOpcode"] = _read_u16(plaintext, 2)
+                if (
+                    direction == "s2c"
+                    and record["innerOpcode"] == SESSION_RESPONSE_OPCODE
+                ):
+                    start = GAME_MESSAGE_HEADER_LENGTH
+                    response_headers.append(plaintext[start : start + 16])
             frame["subrecords"].append(record)
             if clear_type == 10:
                 acknowledgement_records.append(
@@ -243,12 +258,16 @@ def _parse_direction(
             raise ValueError("subrecords do not cover their outer frame")
         frames.append(frame)
         offset += outer_length
-    return {
-        "direction": direction,
-        "streamLength": len(stream),
-        "completeFrameLength": offset,
-        "frames": frames,
-    }, acknowledgement_records
+    return (
+        {
+            "direction": direction,
+            "streamLength": len(stream),
+            "completeFrameLength": offset,
+            "frames": frames,
+        },
+        acknowledgement_records,
+        response_headers,
+    )
 
 
 def _shared_shapes(sessions: list[dict]) -> list[dict]:
@@ -306,6 +325,7 @@ def build_fixture(source: Path = SOURCE) -> dict:
 
     sessions = []
     acknowledgement_records = []
+    response_headers = []
     for session_index, connection in enumerate(connections, 1):
         c2s = connection["streams"].get("c2s", b"")
         if len(c2s) < CLIENT_NUMBER_STREAM_OFFSET + 4:
@@ -321,11 +341,12 @@ def build_fixture(source: Path = SOURCE) -> dict:
             stream = connection["streams"].get(direction)
             if stream is None:
                 raise ValueError(f"retained lobby connection lacks {direction}")
-            parsed, acknowledgements = _parse_direction(
+            parsed, acknowledgements, headers = _parse_direction(
                 stream, direction, client_number, ticket_field
             )
             directions.append(parsed)
             session_acknowledgements.extend(acknowledgements)
+            response_headers.extend(headers)
         initial = directions[0]["frames"][0]["subrecords"]
         if len(initial) != 1 or initial[0]["clearType"] != 9:
             raise ValueError(
@@ -342,6 +363,9 @@ def build_fixture(source: Path = SOURCE) -> dict:
         ]
         acknowledgement_records.append(raw_header + session_acknowledgements[0])
         sessions.append({"id": f"session-{session_index}", "directions": directions})
+
+    if len(response_headers) != 2 or len(set(response_headers)) != 1:
+        raise ValueError("session response headers differ across sessions")
 
     fixture = {
         "format": FORMAT,
@@ -373,6 +397,10 @@ def build_fixture(source: Path = SOURCE) -> dict:
             ),
         },
         "sessions": sessions,
+        "sessionResponseHeader": {
+            **SESSION_RESPONSE_HEADER,
+            "bytes": list(response_headers[0]),
+        },
         "crossSession": {
             "sharedFrameShapes": _shared_shapes(sessions),
             "sharedPostAcknowledgementSubrecords": EXPECTED_SHARED_POST_ACKNOWLEDGEMENT,
@@ -566,6 +594,9 @@ def validate_fixture(fixture: dict) -> None:
                 "completeFrameLength"
             ):
                 raise ValueError("complete frame coverage changed")
+
+    if fixture.get("sessionResponseHeader") != SESSION_RESPONSE_HEADER:
+        raise ValueError("session response header changed")
 
     cross_session = fixture.get("crossSession", {})
     shared = cross_session.get("sharedFrameShapes", [])

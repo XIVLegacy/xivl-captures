@@ -553,8 +553,31 @@
     "character and session names",
     "network addresses and ports",
     "cryptographic keys and key inputs",
-    "opaque payload values and plaintext hashes"
+    "payload values outside the session response header",
+    "plaintext hashes"
   ],
+  "sessionResponseHeader": {
+    "bytes": [
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      153,
+      0,
+      0,
+      0,
+      0
+    ],
+    "innerOpcode": 12,
+    "payloadOffset": 16
+  },
   "sessions": [
     {
       "directions": [

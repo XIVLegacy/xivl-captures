@@ -16,7 +16,8 @@ it from capture data.
 - `derived/record-census.md` - complete decrypted frame and subrecord census,
   cross-session correspondence, supported routes, and consumer boundaries.
 - `derived/lobby-record-census.json` - schema-validated structural fixture with
-  all payload values and plaintext hashes redacted.
+  plaintext hashes redacted and no payload values beyond the sixteen session
+  response header bytes.
 
 ## Source material
 
@@ -40,6 +41,8 @@ it from capture data.
 - Both retained server acknowledgements are 672-byte records with 32 clear
   header bytes and a 640-byte encrypted payload. Their exact comparison spans
   and repeated-value offsets are retained without payload values.
+- The s2c inner `0x000C` body starts with the same sixteen bytes in both
+  connections. `derived/record-census.md` lists them by offset.
 - The other inventoried members expose raw 54992 game framing and no TLS handshake; they do not add a separate lobby ciphertext target.
 - The first raw lobby connection carries client number 1356916754 in both the
   initial server frame and InitialSessionData; the repeat connection carries
@@ -69,6 +72,9 @@ it from capture data.
   envelope parser and dispatcher. The acknowledgement payload's opaque repeated
   values have no supported interpretation beyond offsets and variance.
 - Packet numbers are 1-based capture positions; stream offsets and frame boundaries come from the repository lane/frame reconstruction.
+
+- The session response header comes from one capture, apparently of one
+  account. The meaning of its bytes is not established.
 
 ## Further research
 
