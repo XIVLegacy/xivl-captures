@@ -95,6 +95,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Client EventStart 0x012D Joins](../studies/c2s-012d-event-start/)
 - [Client Equip and Soul Change 0x012D Tails](../studies/c2s-012d-equip-command-tails/)
 - [Client Battle Engage and Disengage Order](../studies/c2s-battle-engage-order/)
+- [Monster Position Records Around Monster Attacks](../studies/monster-attack-motion/)
 - [Client Group Request 0x0133 Id](../studies/c2s-0133-group-request-id/)
 - [Item Record Quality and Modifier Block](../studies/item-record-quality/)
 - [Self Position Block at Map Changes](../studies/seam-self-position-block/)
