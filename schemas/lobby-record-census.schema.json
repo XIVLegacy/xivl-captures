@@ -4,7 +4,7 @@
   "title": "Sanitized decrypted lobby record census",
   "type": "object",
   "additionalProperties": false,
-  "required": ["format", "source", "crypto", "inventory", "sessions", "crossSession", "redactedClasses"],
+  "required": ["format", "source", "crypto", "inventory", "sessions", "sessionResponseHeader", "crossSession", "redactedClasses"],
   "properties": {
     "format": {"const": "xivl-lobby-record-census-v1"},
     "source": {
@@ -46,6 +46,21 @@
       "maxItems": 2,
       "items": {"$ref": "#/$defs/session"}
     },
+    "sessionResponseHeader": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["innerOpcode", "payloadOffset", "bytes"],
+      "properties": {
+        "innerOpcode": {"const": 12},
+        "payloadOffset": {"const": 16},
+        "bytes": {
+          "type": "array",
+          "minItems": 16,
+          "maxItems": 16,
+          "items": {"type": "integer", "minimum": 0, "maximum": 255}
+        }
+      }
+    },
     "crossSession": {
       "type": "object",
       "additionalProperties": false,
@@ -84,7 +99,7 @@
     },
     "redactedClasses": {
       "type": "array",
-      "minItems": 5,
+      "minItems": 6,
       "uniqueItems": true,
       "items": {"type": "string", "minLength": 1}
     }

@@ -8,9 +8,10 @@ sequence-offset placement as the canonical capture tooling. The encrypted
 extent of each applicable subrecord payload is rounded down with `len &
 0xFFE0` and decrypted with the confirmed recipe in `decrypt-recipe.md`.
 
-The census publishes framing, numeric route keys, and cross-session structure
-only. It does not publish payload bytes, values, hashes, names, tickets, keys,
-addresses, ports, or inferred field nouns. It does not alter or extend the
+The census publishes framing, numeric route keys, cross-session structure, and
+the sixteen header bytes of the session response. It does not publish other
+payload bytes or values, hashes, names, tickets, keys, addresses, ports, or
+inferred field nouns. It does not alter or extend the
 ordinary port-54992 game decoder.
 
 ## Complete stream inventory
@@ -63,6 +64,26 @@ The acknowledgement comparison remains part of the full fixture. Its first
 32 bytes are invariant, its byte-comparison runs partition all 672 bytes, and
 its eight repeated aligned value groups retain only offsets and cross-session
 variance. Equality does not assign semantics to any opaque value.
+
+## Session response header
+
+The s2c inner `0x000C` message has a 592-byte body after its 16-byte game
+message header. The first 16 body bytes are identical in both sessions.
+Offsets are relative to the body.
+
+| Offset | Bytes |
+|---|---|
+| `+0x00` to `+0x07` | `01 00 00 00 00 00 00 00` |
+| `+0x08` | `00` |
+| `+0x09` | `01` |
+| `+0x0A` | `02` |
+| `+0x0B` | `99` |
+| `+0x0C` to `+0x0F` | `00 00 00 00` |
+
+The evidence is one capture whose two connections apparently belong to one
+account. Equality across them does not show that any byte is constant. The
+capture does not establish the meaning or width of any field, or the layout or
+stride of the bytes after `+0x0F`.
 
 ## Client-dispatch correspondence
 

@@ -33,9 +33,10 @@ notes: >-
   The sanitized full census fixes all 16 complete outer frames and 20 complete
   subrecords across both directions, including encrypted extents, decrypted
   inner route keys, cross-session frame correspondence, and the bounded
-  acknowledgement comparison without retaining payload values or plaintext
-  hashes. The 1000 constant is confirmed; server-side comparison policy remains
-  unverified.
+  acknowledgement comparison without retaining plaintext hashes or payload
+  values beyond the sixteen session response header bytes. The meaning of those
+  bytes is not established. The 1000 constant is confirmed; server-side
+  comparison policy remains unverified.
 source_refs:
 - source: pcap-1.23b
 primary_paths:

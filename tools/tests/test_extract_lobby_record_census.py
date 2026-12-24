@@ -50,6 +50,12 @@ class LobbyRecordCensusTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "encrypted extent changed"):
             validate_fixture(mutated)
 
+    def test_rejects_changed_session_response_header(self):
+        mutated = copy.deepcopy(self.fixture)
+        mutated["sessionResponseHeader"]["bytes"][9] = 2
+        with self.assertRaisesRegex(ValueError, "response header changed"):
+            validate_fixture(mutated)
+
     def test_rejects_changed_shared_correspondence(self):
         mutated = copy.deepcopy(self.fixture)
         mutated["crossSession"]["sharedFrameShapes"][0]["occurrences"][1][
