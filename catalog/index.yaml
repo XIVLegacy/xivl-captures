@@ -2111,6 +2111,29 @@ studies:
   source_refs:
   - source: pcap-1.23b
     citation: sources/pcap-1.23b/manifest.yaml
+- id: monster-attack-motion
+  title: Monster Position Records Around Monster Attacks
+  status: distilled
+  evidence_class: packet-capture
+  content_kind: movement-mechanic
+  tags:
+  - movement
+  - combat
+  - auto-attack
+  - packet-decoding
+  search_hints:
+  - '0x00cf'
+  - '0x0139'
+  - '0x013a'
+  - moveState
+  - MoveActorToPositionPacket
+  - attack interval
+  primary_paths:
+  - studies/monster-attack-motion/derived/accounting.json
+  - studies/monster-attack-motion/derived/attacks.csv
+  - studies/monster-attack-motion/derived/positions.csv
+  source_refs:
+  - source: pcap-1.23b
 - id: monster-population-reported-observations
   title: Monster Population Reported Observations
   status: indexed

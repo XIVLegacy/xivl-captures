@@ -1,0 +1,328 @@
+{
+  "attack_interval": {
+    "all_capture_ms": {
+      "max": 26772,
+      "median": 4707,
+      "min": 3972,
+      "n": 72
+    },
+    "all_ms": {
+      "max": 26646,
+      "median": 4630,
+      "min": 4041,
+      "n": 72
+    },
+    "pairs": 72,
+    "quiet_capture_ms": {
+      "max": 5183,
+      "median": 4619,
+      "min": 3972,
+      "n": 45
+    },
+    "quiet_ms": {
+      "max": 5169,
+      "median": 4550,
+      "min": 4041,
+      "n": 45
+    },
+    "quiet_pairs": 45,
+    "quiet_sorted_ms": [
+      4041,
+      4130,
+      4135,
+      4140,
+      4140,
+      4146,
+      4161,
+      4200,
+      4202,
+      4220,
+      4249,
+      4254,
+      4299,
+      4349,
+      4354,
+      4355,
+      4371,
+      4385,
+      4394,
+      4420,
+      4538,
+      4540,
+      4550,
+      4566,
+      4577,
+      4588,
+      4603,
+      4606,
+      4654,
+      4702,
+      4703,
+      4710,
+      4729,
+      4763,
+      4770,
+      4787,
+      4852,
+      4890,
+      4939,
+      4981,
+      5003,
+      5014,
+      5046,
+      5140,
+      5169
+    ]
+  },
+  "attack_records": {
+    "0x0139 auto command 23003": 29,
+    "0x0139 auto command 23005": 53,
+    "0x0139 other command 0": 9,
+    "0x0139 other command 23061": 8,
+    "0x0139 other command 23079": 2,
+    "0x0139 other command 23091": 14,
+    "0x0139 other command 23092": 2,
+    "0x0139 other command 23167": 2,
+    "0x0139 other command 23226": 4,
+    "0x013a auto command 23003": 2,
+    "0x013a auto command 23005": 3
+  },
+  "cadence": {
+    "by_move_state": [
+      {
+        "changed": 1,
+        "changed_sorted_distance": [
+          0.782
+        ],
+        "move_state": 0,
+        "same": 557,
+        "same_interval_ms": {
+          "max": 219953,
+          "median": 1149,
+          "min": 0,
+          "n": 557
+        }
+      },
+      {
+        "changed": 3,
+        "changed_sorted_distance": [
+          2.187,
+          3.495,
+          3.976
+        ],
+        "move_state": 1,
+        "same": 2,
+        "same_interval_ms": {
+          "max": 1060,
+          "median": 709.5,
+          "min": 359,
+          "n": 2
+        }
+      },
+      {
+        "changed": 38,
+        "changed_sorted_distance": [
+          0.156,
+          0.162,
+          0.185,
+          0.209,
+          0.219,
+          0.27,
+          0.293,
+          0.317,
+          0.342,
+          0.379,
+          0.441,
+          0.443,
+          0.444,
+          0.516,
+          0.569,
+          0.668,
+          0.72,
+          0.741,
+          0.978,
+          1.029,
+          1.246,
+          1.253,
+          1.528,
+          1.578,
+          2.181,
+          2.268,
+          2.707,
+          2.874,
+          3.279,
+          3.426,
+          3.429,
+          3.993,
+          4.055,
+          4.94,
+          5.254,
+          6.819,
+          8.533,
+          15.0
+        ],
+        "move_state": 2,
+        "same": 244,
+        "same_interval_ms": {
+          "max": 2120,
+          "median": 787,
+          "min": 0,
+          "n": 244
+        }
+      }
+    ],
+    "change_pairs": 31,
+    "change_pairs_without_auto": 17,
+    "changing": 42,
+    "distance_in_zero_to_epsilon": 0,
+    "position_records_with_predecessor": 845,
+    "without_auto_sorted_ms": [
+      956,
+      979,
+      1026,
+      1038,
+      1064,
+      1100,
+      1135,
+      1174,
+      1179,
+      1206,
+      1271,
+      1297,
+      1301,
+      1333,
+      2041,
+      2376,
+      3085
+    ]
+  },
+  "captures": {
+    "combat_autoattack.pcapng": 5,
+    "combat_skills.pcapng": 2,
+    "party_battle_leve.pcapng": 96,
+    "war_quest_update2.pcapng": 25
+  },
+  "members_read": 54,
+  "monsters": 15,
+  "monsters_by_admission": {
+    "class-path": 9,
+    "shared-command": 6
+  },
+  "moved_epsilon": 0.05,
+  "next_change": {
+    "all_ms": {
+      "max": 53151,
+      "median": 9168,
+      "min": 0,
+      "n": 42
+    },
+    "before_next_auto": 18,
+    "before_next_auto_capture_ms": {
+      "max": 21795,
+      "median": 1063,
+      "min": 0,
+      "n": 18
+    },
+    "before_next_auto_ms": {
+      "max": 21867,
+      "median": 1110,
+      "min": 0,
+      "n": 18
+    },
+    "before_next_auto_sorted_distance": [
+      0.156,
+      0.441,
+      0.569,
+      0.72,
+      0.741,
+      0.782,
+      0.978,
+      1.029,
+      1.246,
+      1.528,
+      1.578,
+      2.268,
+      2.707,
+      3.279,
+      3.426,
+      3.429,
+      4.055,
+      6.819
+    ],
+    "before_next_auto_sorted_ms": [
+      0,
+      9,
+      12,
+      15,
+      41,
+      974,
+      989,
+      1020,
+      1061,
+      1159,
+      1179,
+      1197,
+      1225,
+      1261,
+      1279,
+      1396,
+      8701,
+      21867
+    ],
+    "with_later_change": 42,
+    "without_later_change": 45
+  },
+  "prior": {
+    "auto_records": 87,
+    "frame_gap": {
+      "0": 1,
+      "1": 75,
+      "2": 11
+    },
+    "lead_capture_ms": {
+      "max": 396,
+      "median": 0,
+      "min": 0,
+      "n": 87
+    },
+    "lead_ms": {
+      "max": 113,
+      "median": 50,
+      "min": 0,
+      "n": 87
+    },
+    "move_state": {
+      "0": 46,
+      "2": 41
+    },
+    "position": {
+      "same": 86,
+      "unknown": 1
+    },
+    "position_rotation": {
+      "same, changed": 34,
+      "same, same": 52,
+      "unknown, unknown": 1
+    },
+    "same_capture_packet": 68,
+    "without_prior_record": 0
+  },
+  "set_position_records": {
+    "party_battle_leve.pcapng": 11
+  },
+  "shared_commands": [
+    23003,
+    23005,
+    23061,
+    23091,
+    23092,
+    23167
+  ],
+  "source_sha256": {
+    "combat_autoattack.pcapng": "2f677ab61047b25c4168a3dd9496f372d48de3bba018d582dd5a968b9272f7b2",
+    "combat_skills.pcapng": "7fe66d92f6f62584e57562e51355d310546935690e0b96c2c689b83bbe8a07a7",
+    "party_battle_leve.pcapng": "6327e5e1f5cbd51a9baaa9bcbacf53ca51c50a98fe4b66ae3e6bdecd9198089f",
+    "war_quest_update2.pcapng": "bf43b5ee32c58e5dc6f8149b071bd9c5cd5cc0aaa55ea3528872308fd7be2429"
+  },
+  "study": "monster-attack-motion"
+}

@@ -150,11 +150,12 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 - `main-scenario-lord-errant-video-breakdown`
 - `main-scenario-toll-warden-video-breakdown`
 
-## movement-mechanic (3)
+## movement-mechanic (4)
 
-### Studies (2)
+### Studies (3)
 
 - `c2s-00ca-position-report`
+- `monster-attack-motion`
 - `movement-speed-band-observations`
 
 ### Scenarios (1)

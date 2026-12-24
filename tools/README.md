@@ -131,6 +131,10 @@ The supported commands for direct maintainer use are:
   `0x00CC`, `0x00CD`, and Active/Passive Mode `0x012D` records to the server
   replies, target echoes, and first attack results; add `--check` for replay
   and `--public-shape` to validate retained products without the captures.
+- `python tools/extractors/extract_monster_attack_motion.py` - regenerate the
+  study of monster `0x00CF` position records around their own `0x0139` and
+  `0x013A` records; add `--check` for replay and `--public-shape` to validate
+  retained products without the captures.
 - `python tools/extractors/extract_job_change_context.py` - regenerate the
   bounded job-update, command-request, selector-negative, typed-tail, and
   same-direction presentation context extension for the c2s `0x012D` study;

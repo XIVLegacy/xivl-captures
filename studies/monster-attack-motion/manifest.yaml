@@ -1,0 +1,40 @@
+id: monster-attack-motion
+title: Monster Position Records Around Monster Attacks
+evidence_class: packet-capture
+status: distilled
+content_kind: movement-mechanic
+tags:
+- movement
+- combat
+- auto-attack
+- packet-decoding
+search_hints:
+- "0x00cf"
+- "0x0139"
+- "0x013a"
+- moveState
+- MoveActorToPositionPacket
+- attack interval
+notes: >-
+  Server-to-client 0x00cf records of monsters around their own 0x0139 and
+  0x013a records: the record ahead of each auto attack, the time to the next
+  position change, the spacing of position changes, moveState values, and the
+  interval between auto attacks. Actor ids, coordinates, absolute timestamps,
+  and raw payloads stay out of the products.
+source_refs:
+- source: pcap-1.23b
+primary_paths:
+- derived/accounting.json
+- derived/attacks.csv
+- derived/positions.csv
+canonical_evidence:
+- derived/accounting.json
+- derived/attacks.csv
+- derived/positions.csv
+distilled:
+  distilled: true
+  checksum_file: derived/checksums.sha256
+  distilled_artifacts:
+  - derived/accounting.json
+  - derived/attacks.csv
+  - derived/positions.csv
