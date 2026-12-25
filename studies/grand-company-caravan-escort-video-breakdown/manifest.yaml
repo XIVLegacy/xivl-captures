@@ -1,0 +1,30 @@
+id: grand-company-caravan-escort-video-breakdown
+title: Caravan Escort Completion - Sampled Video Observations
+evidence_class: notes-and-transcripts
+status: distilled
+content_kind: chocobo-mechanic
+system: grand-company
+source_refs:
+- source: grand-company-caravan-escort-video-breakdown
+primary_paths:
+- derived/evidence-map.md
+canonical_evidence:
+- derived/evidence-map.md
+tags:
+- video-breakdown
+- caravan-escort
+- duty-complete
+- reward
+- company-seals
+search_hints:
+- Caravan Escort
+- Camp Skull Valley
+- Aleport
+- Duty Complete
+- 150 Storm Seals
+- Return to Camp Skull Valley
+notes: One successful run, sampled frames only. The upload date precedes patch 1.23b.
+distilled:
+  distilled: true
+  distilled_artifacts:
+  - derived/evidence-map.md

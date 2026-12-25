@@ -1,0 +1,45 @@
+id: battlecraft-leve-wanted-video-breakdown
+title: Wanted Faction Leves - Sampled Objective Widget Observations
+evidence_class: notes-and-transcripts
+distribution: public
+provenance:
+  sources:
+  - title: 'Final Fantasy XIV 1.0 - Wanted: The Maskmaker (1.23 New Faction Leves)'
+    url: https://www.youtube.com/watch?v=cAZY0JC-ZnY
+    site: YouTube
+    uploader: Leonesaurus
+    published: '2012-07-28'
+    duration: '9:52'
+  - title: 'FFXIV 1.0: Wanted: Vengeance Levequest'
+    url: https://www.youtube.com/watch?v=GL72k42k6Fc
+    site: YouTube
+    uploader: TheJmeat
+    published: '2018-02-02'
+    duration: '4:11'
+  - title: 'FF14 賞金首「ポリュス」白ファクション'
+    url: https://www.youtube.com/watch?v=mP9GWiIQjeY
+    site: YouTube
+    uploader: kaisyu ugetsu
+    published: '2012-09-27'
+    duration: '8:55'
+  - title: '旧FF14 賞金首「ボリュス」 (白魔道士レリックリーヴ)'
+    url: https://www.youtube.com/watch?v=E1YdFjK3IFA
+    site: YouTube
+    uploader: chiluluchan
+    published: '2012-07-23'
+    duration: '7:47'
+  - title: 'FFXIV Relic Quest - Wanted: Ursulien the Unseen (Gae Bolg Faction Leve)'
+    url: https://www.youtube.com/watch?v=gN-KeG54smI
+    site: YouTube
+    uploader: RydiaMist
+    published: '2012-08-29'
+    duration: '10:12'
+storage:
+  original_state: in-repo
+  storage_id: repo
+  path: objects/
+  notes: The videos are not archived. The in-repository member is a frame-limited observation record.
+members:
+- file: wanted_leve_widget_observations.md
+  sha256: bbbe5f2684cbc5f72b9d95b34bd4c7070485c941bcc5699123bfe977208529e5
+  size_bytes: 4336

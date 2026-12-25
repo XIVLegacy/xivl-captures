@@ -24,6 +24,8 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Published Hamlet Defense rules](hamlet-published-rules.md)
 - [Published Sanction rules](sanction-published-rules.md)
 - [Published Caravan Escort Duty rules](caravan-published-rules.md)
+- [Published logout standby rules](logout-standby-published-rules.md)
+- [Published achievement unlock and reward rules](achievement-published-rules.md)
 - [Battle Regimen announced rules and client limits](battle-regimen-source-evidence.md)
 - [Gridania opening accounts and named-call evidence](gridania-opening-retained-evidence.md)
 - [NPC nameplate startup work](npc-nameplate-startup-work.md)
@@ -107,6 +109,10 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Favored Destinations, Teleport Anima Cost and Full Quest Journal](../studies/teleport-favored-destinations/)
 - [Toll of the Warden - Sampled Video Observations](../studies/main-scenario-toll-warden-video-breakdown/)
 - [Impish Impositions - Sampled 2011 Video Observations](../studies/seasonal-impish-impositions-video-breakdown/)
+- [Wanted Faction Leves - Sampled Objective Widget Observations](../studies/battlecraft-leve-wanted-video-breakdown/)
+- [Caravan Escort Completion - Sampled Video Observations](../studies/grand-company-caravan-escort-video-breakdown/)
+- [Market Ward Surcharge - Sampled Video Observations](../studies/player-economy-ward-surcharge-video-breakdown/)
+- [SE Forum Multi-Meld Displayed Rates - Web Table](../studies/se-forum-forbidden-meld-rates/)
 
 ## Promoted study note
 

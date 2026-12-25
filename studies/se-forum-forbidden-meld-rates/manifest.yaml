@@ -1,0 +1,35 @@
+id: se-forum-forbidden-meld-rates
+title: SE Forum Multi-Meld Displayed Rates - Web Table
+evidence_class: web-tables
+status: distilled
+content_kind: materia-mechanic
+system: materia
+source_refs:
+- source: se-forum-forbidden-meld-rates
+- source: gamerescape-tables
+primary_paths:
+- derived/evidence-map.md
+canonical_evidence:
+- derived/evidence-map.md
+tags:
+- web-reference
+- wiki-tier
+- calibration
+- official-forum
+- forum-thread
+- materia
+- forbidden-meld
+search_hints:
+- forbidden materia melding
+- multi meld success rate
+- double meld
+- triple meld
+- forum thread 28915
+- forum thread 26293
+- forum thread 51085
+- forum thread 56426
+notes: Player-reported displayed rates. CALIBRATION grade. No formula is promoted.
+distilled:
+  distilled: true
+  distilled_artifacts:
+  - derived/evidence-map.md

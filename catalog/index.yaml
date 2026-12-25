@@ -2,6 +2,13 @@
 # Inputs: source/study manifests, pcap scenarios, and derived/*.meta.yaml.
 # Edit canonical inputs and run tools/build_catalog_index.py; do not hand-edit.
 sources:
+- id: battlecraft-leve-wanted-video-breakdown
+  title: Wanted Faction Leves - Sampled Objective Widget Observations
+  evidence_class: notes-and-transcripts
+  distribution: public
+  original_state: in-repo
+  storage_id: repo
+  member_count: 1
 - id: bluegartr-stat-tests
   title: bluegartr FFXIV 1.x Community Stat Testing - Web Tables
   evidence_class: web-tables
@@ -128,6 +135,13 @@ sources:
   original_state: in-repo
   storage_id: repo
   member_count: 1
+- id: grand-company-caravan-escort-video-breakdown
+  title: Caravan Escort Completion - Sampled Video Observations
+  evidence_class: notes-and-transcripts
+  distribution: public
+  original_state: in-repo
+  storage_id: repo
+  member_count: 1
 - id: hamlet-defense-hyrstmill-video-breakdown
   title: FFXIV 1.0 - 65,000 points Hamlet Defense, Hystmill [65,000スコア・ハムレット防衛戦]
   evidence_class: notes-and-transcripts
@@ -226,6 +240,13 @@ sources:
   original_state: private-repository
   storage_id: XIVLegacy/xivl-private-assets
   member_count: 54
+- id: player-economy-ward-surcharge-video-breakdown
+  title: Market Ward Surcharge - Sampled Video Observations
+  evidence_class: notes-and-transcripts
+  distribution: public
+  original_state: in-repo
+  storage_id: repo
+  member_count: 1
 - id: primal-battle-ifrit-bowl-of-embers
   title: The Bowl of Embers (Ifrit) - Video Breakdown
   evidence_class: notes-and-transcripts
@@ -237,6 +258,13 @@ sources:
   title: SE Forum Bloodletter Claims - Web Table
   evidence_class: web-tables
   distribution: restricted
+  original_state: in-repo
+  storage_id: repo
+  member_count: 1
+- id: se-forum-forbidden-meld-rates
+  title: SE Forum Multi-Meld Displayed Rates - Web Table
+  evidence_class: web-tables
+  distribution: public
   original_state: in-repo
   storage_id: repo
   member_count: 1
@@ -402,6 +430,30 @@ studies:
   - studies/battle-result-backfit/derived/promotion-decision.md
   source_refs:
   - source: pcap-1.23b
+- id: battlecraft-leve-wanted-video-breakdown
+  title: Wanted Faction Leves - Sampled Objective Widget Observations
+  status: distilled
+  evidence_class: notes-and-transcripts
+  content_kind: battlecraft-leve
+  system: guildleve
+  tags:
+  - video-breakdown
+  - faction-leve
+  - objective-widget
+  - ally-npc
+  - notorious-monster
+  search_hints:
+  - Wanted Porus
+  - Wanted The Maskmaker
+  - Wanted Vengeance
+  - Wanted Ursulien the Unseen
+  - Stolen Tome
+  - W'mhelgo Hena
+  - guildleve 1114 1117 1118 1119
+  primary_paths:
+  - studies/battlecraft-leve-wanted-video-breakdown/derived/evidence-map.md
+  source_refs:
+  - source: battlecraft-leve-wanted-video-breakdown
 - id: bluegartr-stat-tests
   title: bluegartr FFXIV 1.x Community Stat Testing - Web Tables
   status: distilled
@@ -1535,6 +1587,29 @@ studies:
   - studies/gc-quest-united-we-stand-video-breakdown/derived/evidence-map.md
   source_refs:
   - source: gc-quest-united-we-stand-video-breakdown
+- id: grand-company-caravan-escort-video-breakdown
+  title: Caravan Escort Completion - Sampled Video Observations
+  status: distilled
+  evidence_class: notes-and-transcripts
+  content_kind: chocobo-mechanic
+  system: grand-company
+  tags:
+  - video-breakdown
+  - caravan-escort
+  - duty-complete
+  - reward
+  - company-seals
+  search_hints:
+  - Caravan Escort
+  - Camp Skull Valley
+  - Aleport
+  - Duty Complete
+  - 150 Storm Seals
+  - Return to Camp Skull Valley
+  primary_paths:
+  - studies/grand-company-caravan-escort-video-breakdown/derived/evidence-map.md
+  source_refs:
+  - source: grand-company-caravan-escort-video-breakdown
 - id: group-combat-wire-contracts
   title: Occupancy, Group Work, and Enmity Wire Observations
   status: distilled
@@ -2326,6 +2401,31 @@ studies:
   - studies/party-marker-018d-chronology/derived/field-verdicts.md
   source_refs:
   - source: pcap-1.23b
+- id: player-economy-ward-surcharge-video-breakdown
+  title: Market Ward Surcharge - Sampled Video Observations
+  status: distilled
+  evidence_class: notes-and-transcripts
+  content_kind: player-economy
+  system: player-economy
+  tags:
+  - video-breakdown
+  - market-ward
+  - bazaar
+  - surcharge
+  - retainer
+  - item-search
+  search_hints:
+  - Surcharge 5%
+  - Surcharge 2%
+  - Crystaliers Row
+  - Armorfitters Row
+  - bazaarTax
+  - 5% surcharge up to 4,000 gil
+  primary_paths:
+  - studies/player-economy-ward-surcharge-video-breakdown/derived/evidence-map.md
+  source_refs:
+  - source: player-economy-ward-surcharge-video-breakdown
+  - source: elemen-playguide
 - id: player-hp-calibration
   title: Player HP Calibration Anchors
   status: distilled
@@ -2534,6 +2634,34 @@ studies:
   - studies/se-forum-bloodletter-35795/derived/bloodletter-claims.csv
   source_refs:
   - source: se-forum-bloodletter-35795
+- id: se-forum-forbidden-meld-rates
+  title: SE Forum Multi-Meld Displayed Rates - Web Table
+  status: distilled
+  evidence_class: web-tables
+  content_kind: materia-mechanic
+  system: materia
+  tags:
+  - web-reference
+  - wiki-tier
+  - calibration
+  - official-forum
+  - forum-thread
+  - materia
+  - forbidden-meld
+  search_hints:
+  - forbidden materia melding
+  - multi meld success rate
+  - double meld
+  - triple meld
+  - forum thread 28915
+  - forum thread 26293
+  - forum thread 51085
+  - forum thread 56426
+  primary_paths:
+  - studies/se-forum-forbidden-meld-rates/derived/evidence-map.md
+  source_refs:
+  - source: se-forum-forbidden-meld-rates
+  - source: gamerescape-tables
 - id: se-forum-monster-spawn-rate-35341
   title: SE Forum Monster Spawn Rate Discussion
   status: distilled

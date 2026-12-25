@@ -1,0 +1,39 @@
+id: player-economy-ward-surcharge-video-breakdown
+title: Market Ward Surcharge - Sampled Video Observations
+evidence_class: notes-and-transcripts
+distribution: public
+provenance:
+  sources:
+  - title: '69 Final Fantasy XIV Online - Patch 1.20 - Level 30 Black Mage'
+    url: https://www.youtube.com/watch?v=QfXZCAxX5hM
+    site: YouTube
+    uploader: ILLZEBRAlol
+    published: '2011-12-26'
+    duration: '5:51:56'
+  - title: '85 Final Fantasy XIV - Patch 1.21 - Black Mage Quests - INN - Changes to Crafting - New Emotes'
+    url: https://www.youtube.com/watch?v=ZTJlkSLtZM8
+    site: YouTube
+    uploader: ILLZEBRAlol
+    published: '2012-03-09'
+    duration: '4:23:35'
+  - title: '88 Let''s Play Final Fantasy XIV - Patch 1.21 - Spring event is here! Cherry blossom trees!'
+    url: https://www.youtube.com/watch?v=kw6pCulWNmg
+    site: YouTube
+    uploader: ILLZEBRAlol
+    published: '2012-03-14'
+    duration: '3:30:10'
+  - title: '106 Let''s Play Final Fantasy XIV - Patch 1.23b Atomos - All White Mage Quests Complete [Part 1]'
+    url: https://www.youtube.com/watch?v=0vUsS_nuBO0
+    site: YouTube
+    uploader: ILLZEBRAlol
+    published: '2012-09-21'
+    duration: '6:36:39'
+storage:
+  original_state: in-repo
+  storage_id: repo
+  path: objects/
+  notes: The videos are not archived. The in-repository member is a frame-limited observation record.
+members:
+- file: ward_surcharge_observations.md
+  sha256: 169ca5883505dacef45f1d421f03659d5f6320ef2935446dcb6b6dd7cedc812d
+  size_bytes: 2480

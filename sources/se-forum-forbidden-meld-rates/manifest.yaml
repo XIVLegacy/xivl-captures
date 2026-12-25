@@ -1,0 +1,44 @@
+id: se-forum-forbidden-meld-rates
+title: SE Forum Multi-Meld Displayed Rates - Web Table
+evidence_class: web-tables
+distribution: public
+provenance:
+  sources:
+  - title: Materia Melding (Forbidden) Collective
+    url: https://forum.square-enix.com/ffxiv/threads/28915-Materia-Melding-(Forbidden)-Collective
+    site: official FFXIV forum
+    author: Eldaena
+    post_numbers: [1, 8]
+    post_date: '2011-10-26'
+    last_edited_date: '2011-10-28'
+    accessed: '2026-12-24'
+  - title: Multi-Materia Melding Success?
+    url: https://forum.square-enix.com/ffxiv/showthread.php?p=384679
+    site: official FFXIV forum
+    author: Raikki
+    post_numbers: [23, 24, 27]
+    post_dates: ['2011-10-11', '2011-10-11', '2011-10-29']
+    accessed: '2026-12-24'
+  - title: Math, Materia, and How to Succeed at Melding
+    url: https://forum.square-enix.com/ffxiv/threads/51085-Math-Materia-and-How-to-Succeed-at-Melding
+    site: official FFXIV forum
+    authors: [Alzelia, Luxanna]
+    post_numbers: [1, 10]
+    post_date: '2012-08-06'
+    accessed: '2026-12-24'
+  - title: 'Mass melding statictics. {You can have this}'
+    url: https://forum.square-enix.com/ffxiv/showthread.php?p=860594
+    site: official FFXIV forum
+    author: Vantol
+    post_number: 1
+    post_date: '2012-10-20'
+    accessed: '2026-12-24'
+storage:
+  original_state: in-repo
+  storage_id: repo
+  path: objects/
+  notes: The posts are not archived. The in-repository member is an authored table of the reported numbers.
+members:
+- file: forum_meld_rate_readings.md
+  sha256: 7ad5584c672b42fc68f9bb852ecfcff8bb11c96e1937f9f353380a740963f764
+  size_bytes: 4825
