@@ -1,0 +1,21 @@
+id: grand-company-caravan-escort-video-breakdown
+title: Caravan Escort Completion - Sampled Video Observations
+evidence_class: notes-and-transcripts
+distribution: public
+provenance:
+  sources:
+  - title: '[OUTDATED: PRE 2.0 RELEASE] Final Fantasy XIV - Grand Company Caravan Escort Mission'
+    url: https://www.youtube.com/watch?v=mg_IiLDCI2M
+    site: YouTube
+    uploader: Ryker Xiv
+    published: '2012-02-17'
+    duration: '10:41'
+storage:
+  original_state: in-repo
+  storage_id: repo
+  path: objects/
+  notes: The video is not archived. The in-repository member is a frame-limited observation record.
+members:
+- file: caravan_escort_completion_observations.md
+  sha256: 6d117475b9e5157232ed41ffefb8662d769f530486ab8876ef0c91a7698130d6
+  size_bytes: 1790

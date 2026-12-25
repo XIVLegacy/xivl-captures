@@ -97,6 +97,10 @@ reward formula, seal amount, bonus item identifier or contribution minimum.
 It does not explicitly define a timeout result or an all-cargo-lost failure
 condition.
 
+The [caravan escort completion study](../studies/grand-company-caravan-escort-video-breakdown/derived/evidence-map.md)
+records one era video. Its arrival, reward talk and return follow the manual,
+but the seal message appears only after the return prompt is answered.
+
 The separate [Hamlet Defense finding](hamlet-published-rules.md#preparation-and-supply-rating)
 owns the manual's corresponding-hamlet supply contribution rule. That rule
 does not supply a Caravan reward calculation.

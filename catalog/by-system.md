@@ -25,17 +25,19 @@ such as guildleve, behest, battle-regimen, grand-company).
 
 - `chocobo-mechanic-mount-unmount`
 
-## grand-company (2)
+## grand-company (3)
 
-### Studies (2)
+### Studies (3)
 
 - `gc-quest-to-kill-a-raven-video-breakdown`
 - `gc-quest-united-we-stand-video-breakdown`
+- `grand-company-caravan-escort-video-breakdown`
 
-## guildleve (3)
+## guildleve (4)
 
-### Studies (2)
+### Studies (3)
 
+- `battlecraft-leve-wanted-video-breakdown`
 - `elemen-battlecraft-leve-objectives`
 - `local-guildleve-dialogue`
 
@@ -56,3 +58,15 @@ such as guildleve, behest, battle-regimen, grand-company).
 - `primal-battle-ifrit-bowl-of-embers`
 - `se-forum-rivenroad-hard-51632`
 - `side-quest-rivenroad-hard-video-breakdown`
+
+## materia (1)
+
+### Studies (1)
+
+- `se-forum-forbidden-meld-rates`
+
+## player-economy (1)
+
+### Studies (1)
+
+- `player-economy-ward-surcharge-video-breakdown`

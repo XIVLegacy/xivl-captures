@@ -36,10 +36,11 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `aetheryte-mechanic-teleport-flows`
 
-## battlecraft-leve (5)
+## battlecraft-leve (6)
 
-### Studies (4)
+### Studies (5)
 
+- `battlecraft-leve-wanted-video-breakdown`
 - `director-wire-identity`
 - `elemen-battlecraft-leve-objectives`
 - `guildleve-journal-command-wire`
@@ -76,7 +77,11 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `chat-mechanic-say-shout-and-npc-talk`
 
-## chocobo-mechanic (1)
+## chocobo-mechanic (2)
+
+### Studies (1)
+
+- `grand-company-caravan-escort-video-breakdown`
 
 ### Scenarios (1)
 
@@ -150,6 +155,12 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 - `main-scenario-lord-errant-video-breakdown`
 - `main-scenario-toll-warden-video-breakdown`
 
+## materia-mechanic (1)
+
+### Studies (1)
+
+- `se-forum-forbidden-meld-rates`
+
 ## movement-mechanic (4)
 
 ### Studies (3)
@@ -174,6 +185,12 @@ Generated from `catalog/index.yaml`. Primary axis: `content_kind`.
 
 - `armoire-event-caller-census`
 - `c2s-012d-event-start`
+
+## player-economy (1)
+
+### Studies (1)
+
+- `player-economy-ward-surcharge-video-breakdown`
 
 ## primal-battle (1)
 

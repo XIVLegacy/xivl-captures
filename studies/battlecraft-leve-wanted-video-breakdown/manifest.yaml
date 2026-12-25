@@ -1,0 +1,31 @@
+id: battlecraft-leve-wanted-video-breakdown
+title: Wanted Faction Leves - Sampled Objective Widget Observations
+evidence_class: notes-and-transcripts
+status: distilled
+content_kind: battlecraft-leve
+system: guildleve
+source_refs:
+- source: battlecraft-leve-wanted-video-breakdown
+primary_paths:
+- derived/evidence-map.md
+canonical_evidence:
+- derived/evidence-map.md
+tags:
+- video-breakdown
+- faction-leve
+- objective-widget
+- ally-npc
+- notorious-monster
+search_hints:
+- Wanted Porus
+- Wanted The Maskmaker
+- Wanted Vengeance
+- Wanted Ursulien the Unseen
+- Stolen Tome
+- W'mhelgo Hena
+- guildleve 1114 1117 1118 1119
+notes: Sampled frames only. Leve numbers come from a title join to client data, not from the footage.
+distilled:
+  distilled: true
+  distilled_artifacts:
+  - derived/evidence-map.md
