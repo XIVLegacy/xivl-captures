@@ -30,6 +30,7 @@ relevant source or study bundle for its manifest, provenance, and findings.
 - [Gridania opening accounts and named-call evidence](gridania-opening-retained-evidence.md)
 - [NPC nameplate startup work](npc-nameplate-startup-work.md)
 - [Land-gathering observed sequence](land-gathering-observed-sequence.md)
+- [EndEvent selector observations](end-event-selector-observations.md)
 - [Fisher exit state and recipient evidence](fisher-exit-state-observations.md)
 - [Selected class action behavior evidence](class-action-behavior-evidence.md)
 - [Guildleve search point actor](guildleve-search-point-actor.md)
