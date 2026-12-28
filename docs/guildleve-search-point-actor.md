@@ -22,7 +22,7 @@ that creation's.
 | --- | --- | --- |
 | 180/1 | `0x012E` | Talk condition `talkDefault`. |
 | 180/2 | `0x016B` | Notice condition `pushCommand`. A second notice condition is `noticeEvent`. |
-| 180/4 | `0x016F` | Push circle `pushCommandIn`, radius 3.0, height 30.0, inward, silent. `pushCommandOut` has the same size and is outward. |
+| 180/4 | `0x016F` | Push circle `pushCommandIn`, radius 2.0, height 30.0, inward, silent. `pushCommandOut` has the same size and is outward. |
 | 180/9 | `0x00D6` | Appearance with model 20997. |
 | 180/10 | `0x013D` | An all-zero name record. |
 | 180/16 | `0x00CC` | Class `GuildleveSearchPoint`, path `/Chara/Npc/Object/GuildleveSearchPoint`, five false controls, then the values below. |
